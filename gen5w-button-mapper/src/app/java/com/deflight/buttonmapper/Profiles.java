@@ -90,7 +90,11 @@ final class Profiles {
 
     /** a key that belongs to a profile's buttons: a slot or its _custom / _app */
     static boolean slotKey(String k) {
-        String base = k.replaceAll("_(custom|app)$", "");
+        // the slot itself first: "wheel_custom" (the wheel ★ press) ends in "_custom" like a custom-name key
+        return isSlot(k) || isSlot(k.replaceAll("_(custom|app)$", ""));
+    }
+
+    private static boolean isSlot(String base) {
         for (int i = 0; i < Choices.KEYS.length; i++) {
             if (base.equals(Choices.slot(i, false)) || base.equals(Choices.slot(i, true))) return true;
         }

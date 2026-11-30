@@ -1,18 +1,22 @@
 #!/bin/sh
-# Builds Button Mapper into out/: the app (app/ButtonMapper.apk), the hooks (hooks.jar),
-# the signed mod zip and the USB zip.
+# Builds both versions of Button Mapper into out/: the HMG-API mod (the app, the hooks
+# (hooks.jar), the signed mod zip and its USB zip) and the NEMESIS-only package (nemesis/build.sh).
 #
-# Needs: JDK 8 to 17 (the d8 in build-tools 30 fails on classes from JDK 21's javac), and these environment variables:
+# Needs: JDK 8 to 17 (the d8 in build-tools 30 fails on classes from JDK 21's javac), clang + lld
+# (the NEMESIS-only version's native part), and these environment variables:
 #   ANDROID_JAR    android.jar for API 19 (Android 4.4)
 #   BUILD_TOOLS    an Android build-tools folder (d8, aapt, zipalign, apksigner)
 #   APP_KEYSTORE   keystore (.p12) that signs the app; APP_KEYSTORE_PASS its password
 #   HMGAPI_CP      classpath holding hmgapi.engine.Signing (HMG-API's mod SDK)
 #   MOD_KEY        the mod's HMG-API author key
-#   MKNEMESISMOD   HMG-API's tools/mknemesismod.sh (or the mod SDK's bin/mknemesismod.sh)
-# Keys never go in this repository.
+#   NEMESIS_SRC    "NEMESIS Source" of xwtk/hmg_nemesis (its porter), for the NEMESIS-only version
+#   STOCK          the car's stock framework/ and app/HKMC_DiPO, HKMC_GPM (.odex, .apk), for the same
+#   MKNEMESISMOD   HMG-API's tools/mknemesismod.sh (optional: the HMG-API mod as a NEMESIS
+#                  package, needing HMG-API; not part of a release, see the NEMESIS-only package)
+# Keys and stock files never go in this repository.
 set -eu
 cd "$(dirname "$0")"
-: "${ANDROID_JAR:?}" "${BUILD_TOOLS:?}" "${APP_KEYSTORE:?}" "${APP_KEYSTORE_PASS:?}" "${HMGAPI_CP:?}" "${MOD_KEY:?}" "${MKNEMESISMOD:?}"
+: "${ANDROID_JAR:?}" "${BUILD_TOOLS:?}" "${APP_KEYSTORE:?}" "${APP_KEYSTORE_PASS:?}" "${HMGAPI_CP:?}" "${MOD_KEY:?}" "${NEMESIS_SRC:?}" "${STOCK:?}"
 
 V=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' mod.json | head -1)
 B=out/build
@@ -46,9 +50,16 @@ java -cp "$HMGAPI_CP" hmgapi.engine.Signing sign $B/mod "$MOD_KEY"
 cp out/gen5w-button-mapper-v$V.zip $B/usb/HMGAPI/updates/
 (cd $B/usb && zip -r -q ../../gen5w-button-mapper-v$V-hmgapi-usb.zip HMGAPI)
 
-# for NEMESIS: the USB version and the Package Store file, both carrying the signed zip unchanged
-sh "$MKNEMESISMOD" "$PWD/out/gen5w-button-mapper-v$V.zip" "$PWD/$B/nemesis" >/dev/null
-mv $B/nemesis/*-nemesis.zip out/gen5w-button-mapper-v$V-nemesis-usb.zip
-mv $B/nemesis/*-nemesis-package.zip out/gen5w-button-mapper-v$V-nemesis-package.zip
+# the HMG-API mod as a NEMESIS package (needs HMG-API on NEMESIS): only when asked for
+if [ -n "${MKNEMESISMOD:-}" ]; then
+    sh "$MKNEMESISMOD" "$PWD/out/gen5w-button-mapper-v$V.zip" "$PWD/$B/nemesis" >/dev/null
+    mv $B/nemesis/*-nemesis.zip out/gen5w-button-mapper-v$V-nemesis-usb.zip
+    mv $B/nemesis/*-nemesis-package.zip out/gen5w-button-mapper-v$V-nemesis-package.zip
+fi
 
-(cd out && sha256sum gen5w-button-mapper-v$V*.zip > SHA256SUMS && cat SHA256SUMS)
+# the NEMESIS-only package (no HMG-API)
+sh nemesis/build.sh
+
+# the release's files (the optional HMG-API-mod NEMESIS package isn't one)
+(cd out && sha256sum gen5w-button-mapper-v$V.zip gen5w-button-mapper-v$V-hmgapi-usb.zip \
+    gen5w-button-mapper-v$V-nemesis-only-package.zip gen5w-button-mapper-v$V-nemesis-only-usb.zip > SHA256SUMS && cat SHA256SUMS)

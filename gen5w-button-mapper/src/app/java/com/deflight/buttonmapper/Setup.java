@@ -340,7 +340,8 @@ public final class Setup extends Activity {
         c.addView(slotRow(2 * i));
         c.addView(slotRow(2 * i + 1));
         String key = Choices.KEYS[i];
-        String n = "custom".equals(key) ? "Press: set the car's ☆ to “Button Mapper: Head Unit ☆”"
+        String n = Platform.NEMESIS ? ("navi".equals(key) ? "3 quick presses still open NEMESIS Manager" : null)
+                : "custom".equals(key) ? "Press: set the car's ☆ to “Button Mapper: Head Unit ☆”"
                 : "wheel_custom".equals(key) ? "Press: set the car's ★ to “Button Mapper: Steering Wheel ★”"
                 : "navi".equals(key) ? "3 quick presses still open NEMESIS Manager" : null;
         if (n != null) {
@@ -718,7 +719,7 @@ public final class Setup extends Activity {
             bar.setBackgroundDrawable(round(ACCENT_DIM, ACCENT, dp(16)));
             LinearLayout t = new LinearLayout(this);
             t.setOrientation(LinearLayout.VERTICAL);
-            t.addView(text("Tap the buttons you use, or press them on the car (hold ☆ ★).", 17, TEXT, regular));
+            t.addView(text(Platform.NEMESIS ? "Tap the buttons you use, or press them on the car." : "Tap the buttons you use, or press them on the car (hold ☆ ★).", 17, TEXT, regular));
             t.addView(text("Unchecked buttons go back to Default and leave My buttons.", 14, TEXT_2, regular));
             bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             chosenCount = text(found.size() + " checked", 16, ACCENT, bold);
@@ -1224,7 +1225,7 @@ public final class Setup extends Activity {
 
     void loaded(JSONObject v, String err) {
         if (v == null) {
-            status(false, "Can't reach HMG-API: " + err);
+            status(false, "Can't reach " + Platform.SERVICE + ": " + err);
             return;
         }
         values = v;

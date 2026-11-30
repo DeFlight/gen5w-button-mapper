@@ -1,10 +1,17 @@
 # Gen5W Button Mapper
 
-An [HMG-API](https://github.com/Open-HMG/HMG-API) mod for Hyundai, Kia and Genesis cars with a Gen5W head unit that lets you choose what your car's buttons do. On the car it's called **Button Mapper**. Every button gets two choices: one for a short **press** and one for a **hold** (about 0.8 s). Each can open a CarPlay or Android Auto screen, send a media key, open any screen on the car, or stay what the car does on its own (**Default**, which is where everything starts).
+Choose what your car's buttons do, on Hyundai, Kia and Genesis cars with a Gen5W head unit: as an [HMG-API](https://github.com/Open-HMG/HMG-API) mod or as a NEMESIS package on its own. On the car it's called **Button Mapper**. Every button gets two choices: one for a short **press** and one for a **hold** (about 0.8 s). Each can open a CarPlay or Android Auto screen, send a media key, open any screen on the car, or stay what the car does on its own (**Default**, which is where everything starts).
 
 By DeFlight, LLC.
 
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA?logo=paypal&logoColor=white)](https://paypal.me/deflight) [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeFlight)
+
+> [!NOTE]
+> **Two versions, same Button Mapper.** Install **one**, not both:
+> - **With HMG-API:** the HMG-API mod, with its Button Mapper tile in the app menu.
+> - **NEMESIS only:** a NEMESIS package that needs no HMG-API. Open it with **Launch** in NEMESIS Manager.
+>
+> **Wireless CarPlay and Android Auto must come from the same mod manager:** with the HMG-API version, HMG-API's [Wireless CarPlay + Android Auto](https://github.com/Open-HMG/hmgapi-wireless-cp-aa) mod; with the NEMESIS-only version, NEMESIS's **Enable Wireless Features** and **Enhanced Phone Projection**. See [Requirements](#requirements) and [Install](#install).
 
 > [!NOTE]
 > **CarPlay and Android Auto.** Pick the phone with the **CarPlay | Android Auto** switch at the top of the setup screen. Android Auto can't open an app by name (the car can only ask for its navigation, media or phone screen, which opens the last app used), so app choices and Custom are CarPlay only. Car, Seek, Tune and Preset choices work whatever phone you use, or with none.
@@ -38,10 +45,10 @@ Not every car has every button. **Choose my buttons** (below) lets you keep only
 
 ## The setup screen
 
-Open the **Button Mapper** tile in the car's app menu. Every change saves at once; there's no Apply and no restart.
+Open the **Button Mapper** tile in the car's app menu (NEMESIS only: **Launch** on Gen5W Button Mapper in NEMESIS Manager). Every change saves at once; there's no Apply and no restart.
 
 - **My buttons | All buttons** (top of the screen): My buttons shows the buttons you chose. All buttons shows every button your car's model can have, and you can set any of them from there. Until you've chosen your buttons, All buttons shows.
-- **Choose my buttons:** every button your model can have, each with a checkbox. Tap a card to check or uncheck it, or press the button on the car (hold the ☆ ★ buttons; their press belongs to the car, see below). While choosing, your presses go to the setup screen, so pressing a button won't take you away from it.
+- **Choose my buttons:** every button your model can have, each with a checkbox. Tap a card to check or uncheck it, or press the button on the car (with HMG-API, hold the ☆ ★ buttons; their press belongs to the car, see below). While choosing, your presses go to the setup screen, so pressing a button won't take you away from it.
   - **Done:** the checked buttons become My buttons. Unchecked buttons go back to Default and leave My buttons.
   - **Cancel** (or leaving the screen, or 5 minutes without a tap): nothing changes.
 - **A button's card** has a **Press** row and a **Hold** row. Tap a row to pick what it does. The icon and the small tag on the right show what it's set to.
@@ -69,7 +76,11 @@ Each of the car's user profiles (Profile 1, Profile 2 and Guest) has its own but
 
 ## The star buttons ☆ ★
 
-Most cars have two star buttons: **☆ on the head unit** and **★ on the steering wheel**. They work differently from every other button, because of how the car and HMG-API handle them:
+Most cars have two star buttons: **☆ on the head unit** and **★ on the steering wheel**.
+
+**NEMESIS only:** the stars work like every other button. Set their **Press** and **Hold** in Button Mapper. The car's own star setting (Setup → Button → Custom Button ☆ / ★) is used only for a press left on Default. The rest of this section is about the HMG-API version.
+
+**With HMG-API**, they work differently from every other button, because of how the car and HMG-API handle them:
 
 **The press of a star is chosen in the car's own settings, not in Button Mapper.** The car decides what a star press does, in its Button settings (Setup → Button → Custom Button ☆ / ★). Button Mapper adds two entries to that list:
 
@@ -166,66 +177,88 @@ HOME **can** be set. If you change it, the ⌂ at the top of the screen still ta
 - **With no phone connected,** a press set to a CarPlay or Android Auto choice does what the car does (Default). It works again as soon as that phone connects. Car, Seek, Tune and Preset choices work either way.
 - **NEMESIS:** three presses of **NAV** within 1.5 s of each other still open NEMESIS Manager, whatever NAV is set to.
 - **Home Button, Back and Play/Pause** (CarPlay and Android Auto) need a fresh phone connection after installing (unplug and replug, or turn CarPlay or Android Auto off and on). The car tells the phone which buttons it has only when the phone connects.
-- **Settings** are kept by HMG-API and changed only on the Button Mapper screen. They aren't on the mod's page in the HMG-API app.
+- **Settings** are changed only on the Button Mapper screen. The HMG-API version keeps them in HMG-API (they aren't on the mod's page in the HMG-API app); the NEMESIS-only version in its own service. The first time the NEMESIS-only version starts, it copies the HMG-API version's buttons if they're still on the car.
+- **Only one version at a time.** The NEMESIS-only package won't install over the HMG-API mod, and stays idle if the HMG-API mod is on the car.
 
 ## Requirements
 
-- A Hyundai, Kia or Genesis with a **Gen5W** navigation head unit, the head unit HMG-API supports.
+**Both versions:**
+
+- A Hyundai, Kia or Genesis with a **Gen5W** navigation head unit.
+- **CarPlay working** on the car for the CarPlay choices, or **Android Auto** for the Android Auto choices. Wired needs nothing more.
+
+**With HMG-API:**
+
 - **[HMG-API](https://github.com/Open-HMG/HMG-API)** installed ([Installing HMG-API](https://github.com/Open-HMG/HMG-API/wiki/Installing-HMG-API)). After a car firmware update, HMG-API has to be installed again.
 - A **hook map for your car's firmware** in HMG-API (HMG-API's Car Report shows whether there is one). Without one, buttons still open CarPlay from the car's own screens. But nothing works inside CarPlay, Home Button, Siri, the media keys and Back don't work, and some car screens (Climate, Valet Mode, Notifications) won't open.
-- **CarPlay working** on the car, wired or wireless (with the [wireless CarPlay mod](https://github.com/Open-HMG/hmgapi-wireless-cp-aa)), for the CarPlay choices, or **Android Auto** working for the Android Auto choices.
+- **For wireless CarPlay and Android Auto:** HMG-API's [Wireless CarPlay + Android Auto](https://github.com/Open-HMG/hmgapi-wireless-cp-aa) mod. Not NEMESIS's Enhanced Phone Projection: it changes the car's CarPlay and Android Auto apps, so HMG-API's map no longer fits them and Button Mapper's CarPlay and Android Auto hooks turn off.
 - **NEMESIS** only for the three-press NAV shortcut.
+
+**NEMESIS only:**
+
+- **NEMESIS 1.17 or newer.** After a car firmware update, NEMESIS has to be installed again.
+- No HMG-API and no hook map: NEMESIS fits Button Mapper's changes to the car's own CarPlay and Android Auto apps when it installs.
+- **For wireless CarPlay and Android Auto:** NEMESIS's **Enable Wireless Features** and **Enhanced Phone Projection**, from the NEMESIS Package Store. Not HMG-API's Wireless mod: Button Mapper's changes to the car's CarPlay and Android Auto apps make HMG-API turn that mod's hooks off (wireless and EV routing stop working).
 
 ## Compatibility
 
 **Tested:**
 
-| Car | Firmware | HMG-API |
+| Car | Firmware | Version |
 |---|---|---|
-| 2025 Hyundai Ioniq 6 Limited (US) | CEEV.USA.0000.V015.012.260507 | 1.1.0-rc.4 |
-| Kia EV6 (US), Android Auto (Home, Back, Play/Pause, calls) | 260507 | — |
+| 2025 Hyundai Ioniq 6 Limited (US) | CEEV.USA.0000.V015.012.260507 | With HMG-API 1.1.0-rc.4 |
+| 2025 Hyundai Ioniq 6 Limited (US), wireless with Enhanced Phone Projection 3.1.1 | CEEV.USA.0000.V015.012.260507 | NEMESIS only |
+| Kia EV6 (US), Android Auto (Home, Back, Play/Pause, calls) | 260507 | With HMG-API |
 
 **Should work on** other cars that meet the requirements above. The Common list in Car app follows the US Ioniq 6's home menu. On other cars, items whose app isn't installed don't show, and the rest are under Other apps.
 
-Tried it on another car, or something doesn't work? Please [open an issue](../../issues/new?template=car-report.yml). The form asks for your car and its software, the versions, what each button did, a screenshot of the Button Mapper log from the HMG-API app, and, if something doesn't work, an HMG-API Car Report.
+Tried it on another car, or something doesn't work? Please [report a bug](../../issues/new?template=bug-report.yml) or [say it works on your car](../../issues/new?template=works-on-my-car.yml). The forms ask for your car and its software, the versions and, for a bug, what each button did and the Button Mapper log: a screenshot from the HMG-API app, or `bmd.log` from NEMESIS Manager's Logs with the NEMESIS-only version.
 
 ## Install
 
-Install [HMG-API](https://github.com/Open-HMG/HMG-API/wiki/Installing-HMG-API) first. Then download one of these from [Releases](../../releases):
+Pick **one** version. Download its files from [Releases](../../releases).
 
-| File | For |
-|---|---|
-| `gen5w-button-mapper-v<version>-hmgapi-usb.zip` | installing from the HMG-API app with a USB drive |
-| `gen5w-button-mapper-v<version>-nemesis-usb.zip` | installing from NEMESIS with a USB drive |
-| `gen5w-button-mapper-v<version>-nemesis-package.zip` | the NEMESIS package itself, for the Package Store or `nemesis install`. Not for unzipping onto a drive |
-| `gen5w-button-mapper-v<version>.zip` | the signed mod on its own |
+| File | Version | For |
+|---|---|---|
+| `gen5w-button-mapper-v<version>-hmgapi-usb.zip` | With HMG-API | installing from the HMG-API app with a USB drive |
+| `gen5w-button-mapper-v<version>.zip` | With HMG-API | the signed mod on its own |
+| `gen5w-button-mapper-v<version>-nemesis-only-usb.zip` | NEMESIS only | installing from NEMESIS with a USB drive |
+| `gen5w-button-mapper-v<version>-nemesis-only-package.zip` | NEMESIS only | the NEMESIS package itself, for the Package Store or `nemesis install`. Not for unzipping onto a drive |
 
-### With the HMG-API app
+### With HMG-API
+
+Install [HMG-API](https://github.com/Open-HMG/HMG-API/wiki/Installing-HMG-API) first. For wireless CarPlay or Android Auto, use HMG-API's [Wireless CarPlay + Android Auto](https://github.com/Open-HMG/hmgapi-wireless-cp-aa) mod.
 
 1. Unzip `gen5w-button-mapper-v<version>-hmgapi-usb.zip` onto the top level of a FAT32 or exFAT USB drive, so the drive has `HMGAPI/updates/gen5w-button-mapper-v<version>.zip`.
 2. Plug the drive into the car and install the mod from the updates page in the HMG-API app.
 3. Tap **Apply changes**.
+4. **Restart the head unit**, so the **Button Mapper** tile and the star button entries show up.
+5. For the stars, set them in the car's Button settings too (see [The star buttons](#the-star-buttons--)).
 
 To remove it, use **Remove** on Gen5W Button Mapper in the HMG-API app.
 
-### With NEMESIS
+### NEMESIS only
 
-1. Unzip `gen5w-button-mapper-v<version>-nemesis-usb.zip` onto the top level of a FAT32 or exFAT USB drive, so the drive has `NEMESIS.data` and the `packages` folder at its top level. Keep only one NEMESIS package on the drive.
-2. Once Android is up, plug the drive into the car and confirm the install of "Gen5W Button Mapper".
-3. Restart the head unit if it asks, then take the drive out.
+No HMG-API needed. If the HMG-API version is installed, remove it first. For wireless CarPlay or Android Auto, install NEMESIS's **Enable Wireless Features** and then **Enhanced Phone Projection** first, and remove HMG-API's Wireless mod.
 
-HMG-API installs and applies the mod for you. To remove it, uninstall the package in NEMESIS Manager.
+1. Unzip `gen5w-button-mapper-v<version>-nemesis-only-usb.zip` onto the top level of a FAT32 or exFAT USB drive, so the drive has `NEMESIS.data` and the `packages` folder at its top level. Keep only one NEMESIS package on the drive.
+2. Once Android is up, plug the drive into the car and confirm the install of "Gen5W Button Mapper". It takes a while: NEMESIS rebuilds the car's CarPlay and Android Auto apps with Button Mapper's changes. Leave the car on and the driver's door closed until it's done.
+3. Restart the head unit if it asks, then take the drive out. Open Button Mapper with **Launch** on Gen5W Button Mapper in NEMESIS Manager.
+
+To remove it, uninstall the package in NEMESIS Manager. That also puts the car's CarPlay and Android Auto apps back as they were.
 
 ### After installing
 
-1. **Restart the head unit**, so the **Button Mapper** tile and the star button entries show up.
-2. Open the **Button Mapper** tile, tap **Choose my buttons**, and set what each button does.
-3. For the stars, set them in the car's Button settings too (see [The star buttons](#the-star-buttons--)).
-4. Reconnect the phone once (unplug and replug, or turn CarPlay off and on).
+1. Open Button Mapper, tap **Choose my buttons**, and set what each button does.
+2. Reconnect the phone once (unplug and replug, or turn CarPlay off and on).
 
-Updates install the same way and keep your settings. Removing the mod puts every button back to what the car does.
+Updates install the same way and keep your settings. Removing Button Mapper puts every button back to what the car does.
 
 ## How it works
+
+The two versions do the same things in different ways.
+
+**With HMG-API:**
 
 - HMG-API's button mapping catches each press or hold you've set and hands it to the mod's app, which does your pick. Presses left on Default aren't caught at all.
 - **CarPlay:** a hook in the car's CarPlay app (`com.daudio.app.dipo`) asks the phone for the chosen screen, the same call the car makes for its own CarPlay shortcuts. It also tells the mod when a CarPlay session starts and ends.
@@ -237,9 +270,17 @@ Updates install the same way and keep your settings. Removing the mod puts every
 - **Choose my buttons:** the app reads the car's button list (its key layout) to know which buttons the model can have, then keeps the ones you check.
 - **Profiles:** a hook in the car's home menu hears the car's profile switch (its user profile service) and tells the app, which puts the old profile's buttons away and brings the new one's up. Names and pictures come from the same service.
 
+**NEMESIS only:**
+
+- **The buttons:** Button Mapper's own service, run as root by NEMESIS at boot, takes the car's button devices from Android only while a button is set, and gives Android an identical copy of each. Presses left on Default go to the copy untouched; the others it handles itself, including the stars.
+- **CarPlay and Android Auto:** NEMESIS's LivePatch adds Button Mapper's calls to the car's CarPlay app (`com.daudio.app.dipo`) and Android Auto app at install, fitted to the car's own copies: the chosen screens, Siri and Assistant, Home and Back, the Play/Pause toggle, and when a session starts and ends.
+- **Car app, Back and Home (Car), Seek, Tune and Preset:** the service opens the screen or sends the press as root, the way the car's home menu would.
+- **Profiles:** the app listens to the car's user profile service itself.
+- **Settings** are kept by the service in a folder only root can read; the app reads and changes them through the service.
+
 ## Building
 
-`gen5w-button-mapper/build.sh` builds the app, the hooks and all the release files into `gen5w-button-mapper/out/`. It needs JDK 8 to 17, Android build-tools, an API 19 `android.jar`, HMG-API's mod SDK, and your own signing keys; the variables are listed at the top of the script. A build signed with a different author key installs as a different author, so it can't update an install of the official release.
+`gen5w-button-mapper/build.sh` builds both versions and all the release files into `gen5w-button-mapper/out/`: the HMG-API mod (the app, the hooks) and the NEMESIS-only package (`nemesis/build.sh`: its own app build, the root service, and the LivePatch changes, checked against the car's stock apps). It needs JDK 8 to 17, clang and lld, Android build-tools, an API 19 `android.jar`, HMG-API's mod SDK, NEMESIS's source (its porter), the car's stock CarPlay and Android Auto apps and framework, and your own signing keys; the variables are listed at the top of the script. A build signed with a different author key installs as a different author, so it can't update an install of the official release.
 
 ## Support
 
@@ -249,7 +290,8 @@ Gen5W Button Mapper is free. If it's useful to you, you can leave a tip to suppo
 
 ## Credits
 
-- [Open-HMG/HMG-API](https://github.com/Open-HMG/HMG-API), the mod platform this runs on.
+- [Open-HMG/HMG-API](https://github.com/Open-HMG/HMG-API), the mod platform the HMG-API version runs on.
+- [xwtk/hmg_nemesis](https://github.com/xwtk/hmg_nemesis), NEMESIS, which installs and runs the NEMESIS-only version.
 - [samrum/HMG-Leafia-Plus](https://github.com/samrum/HMG-Leafia-Plus) found that the phone ignores the CarPlay Home button until the car lists Home and Back as buttons it has. Button Mapper implements that independently and contains no code from it.
 
 ## Disclaimer

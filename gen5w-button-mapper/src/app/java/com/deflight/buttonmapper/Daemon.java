@@ -31,8 +31,17 @@ final class Daemon {
     }
 
     private static String ok(String[] r) throws IOException {
-        if (!"0".equals(r[0])) throw new IOException("HMG-API said no (" + r[0] + "): " + r[1].trim());
+        if (!"0".equals(r[0])) throw new IOException(Platform.SERVICE + " said no (" + r[0] + "): " + r[1].trim());
         return r[1];
+    }
+
+    /** the NEMESIS version's root service: a call (open, back, key); true if it was done */
+    static boolean done(String... args) {
+        try {
+            return "0".equals(call(args)[0]);
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     /** {exit code, output} */
@@ -40,9 +49,9 @@ final class Daemon {
         LocalSocket s = new LocalSocket();
         try {
             try {
-                s.connect(new LocalSocketAddress("hmgapid", LocalSocketAddress.Namespace.ABSTRACT));
+                s.connect(new LocalSocketAddress(Platform.SOCKET, LocalSocketAddress.Namespace.ABSTRACT));
             } catch (IOException e) {
-                throw new IOException("HMG-API isn't running");
+                throw new IOException(Platform.SERVICE + " isn't running");
             }
             s.setSoTimeout(TIMEOUT_MS);
             ByteArrayOutputStream req = new ByteArrayOutputStream();
@@ -65,7 +74,7 @@ final class Daemon {
                 byte[] n = new byte[4];
                 in.readFully(n);
                 int len = (n[0] & 0xff) | (n[1] & 0xff) << 8 | (n[2] & 0xff) << 16 | (n[3] & 0xff) << 24;
-                if (len < 0 || len > (1 << 20)) throw new IOException("HMG-API: bad answer");
+                if (len < 0 || len > (1 << 20)) throw new IOException(Platform.SERVICE + ": bad answer");
                 byte[] data = new byte[len];
                 in.readFully(data);
                 if (type == 'O') text.write(data);

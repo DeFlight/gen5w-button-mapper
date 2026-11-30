@@ -1,0 +1,41 @@
+[nemesis]
+version=1.3
+id=deflight.buttonmapper
+name=Gen5W Button Mapper
+type=application,service
+package-version=@PACKAGE_VERSION@
+short-desc="Choose what each car button does: CarPlay, Android Auto, apps."
+detailed-desc="Gen5W Button Mapper @VERSION@ (DeFlight, LLC), without HMG-API. Pick what each button's press and hold do: CarPlay, Android Auto, a car screen or app, or Default. Open it from My Packages. Wireless: NEMESIS's Enhanced Phone Projection."
+os=any
+models=any
+depends=usb-handler@>=1.17,!hmgapi.gen5w-button-mapper
+
+[app.0]
+kind=apk
+path=app/ButtonMapper.apk
+package=com.deflight.buttonmapper
+component=com.deflight.buttonmapper/.Setup
+
+; watches the car's buttons and keeps the settings (root)
+[service.0]
+name=bmd
+kind=sh
+path=svc/bmd.sh
+uid=root
+mode=restart
+
+; the CarPlay app: CarPlay screens, Siri, media keys, Home and Back buttons, session start/end
+[patch.1]
+target=/system/app/HKMC_DiPO.odex
+engine=dex
+app=HKMC_DiPO
+pack=files/porter
+stop=com.daudio.app.dipo
+
+; the Android Auto app: Home, Back, Play/Pause and the other Android Auto keys, connection start/end
+[patch.2]
+target=/system/app/HKMC_GPM.odex
+engine=dex
+app=HKMC_GPM
+pack=files/porter
+stop=com.google.android.projection.sink

@@ -235,6 +235,11 @@ public final class Keys extends BroadcastReceiver {
      * menu would; waits up to 4 s for its answer. Not on the main thread. True if it did.
      */
     static boolean viaMenu(Context c, Intent what, boolean broadcast, String action) {
+        if (Platform.NEMESIS) {   // the root service does it, as root (which the car treats like its home menu)
+            if ((P + "MENU_BACK").equals(action)) return Daemon.done("back");
+            if ((P + "MENU_KEY").equals(action)) return what != null && Daemon.done("key", what.getStringExtra("keycode"));
+            return what != null && Daemon.done("open", what.toUri(Intent.URI_INTENT_SCHEME), broadcast ? "1" : "0");
+        }
         final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
         final int[] result = { 0 };
         android.os.HandlerThread t = new android.os.HandlerThread("ButtonMapper menu");

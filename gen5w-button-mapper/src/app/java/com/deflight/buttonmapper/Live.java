@@ -57,7 +57,7 @@ final class Live {
         for (int i = 0; i < Choices.KEYS.length; i++) {
             for (int h = 0; h < 2; h++) {
                 boolean hold = h == 1;
-                if (!hold && Choices.isStar(Choices.KEYS[i])) continue;   // the ★ press comes from the car's ★ menu
+                if (!hold && !Platform.NEMESIS && Choices.isStar(Choices.KEYS[i])) continue;   // the ★ press comes from the car's ★ menu (HMG-API)
                 String slot = Choices.slot(i, hold);
                 String val = Choices.value(v, slot);
                 String send = finding ? null : Choices.carKey(val);

@@ -53,10 +53,10 @@ cp out/gen5w-button-mapper-v$V.zip $B/usb/HMGAPI/updates/
 # the HMG-API mod as a NEMESIS package (needs HMG-API on NEMESIS): only when asked for
 if [ -n "${MKNEMESISMOD:-}" ]; then
     sh "$MKNEMESISMOD" "$PWD/out/gen5w-button-mapper-v$V.zip" "$PWD/$B/nemesis" >/dev/null
-    mv $B/nemesis/*-nemesis.zip out/gen5w-button-mapper-v$V-nemesis-usb.zip
-    mv $B/nemesis/*-nemesis-package.zip out/gen5w-button-mapper-v$V-nemesis-package.zip
+    mv $B/nemesis/*-nemesis.zip out/gen5w-button-mapper-v$V-hmgapi-nemesis-usb.zip
+    mv $B/nemesis/*-nemesis-package.zip out/gen5w-button-mapper-v$V-hmgapi-nemesis-package.zip
     # the NEMESIS Store's icon, on the NEMESIS package only (HMG-API's tool adds none)
-    sh tools/nemesis-favicon.sh out/gen5w-button-mapper-v$V-nemesis-package.zip icon/icon.png out/gen5w-button-mapper-v$V-nemesis-usb.zip
+    sh tools/nemesis-favicon.sh out/gen5w-button-mapper-v$V-hmgapi-nemesis-package.zip icon/icon.png out/gen5w-button-mapper-v$V-hmgapi-nemesis-usb.zip
 fi
 
 # the NEMESIS-only package (no HMG-API)

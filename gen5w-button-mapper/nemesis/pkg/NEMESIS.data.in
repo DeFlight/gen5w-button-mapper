@@ -3,6 +3,7 @@ version=1.3
 id=deflight.buttonmapper
 name=Gen5W Button Mapper
 type=application,service
+favicon=icon.png
 package-version=@PACKAGE_VERSION@
 short-desc="Choose what each car button does: CarPlay, Android Auto, apps."
 detailed-desc="Gen5W Button Mapper @VERSION@ (DeFlight, LLC), without HMG-API. Pick what each button's press and hold do: CarPlay, Android Auto, a car screen or app, or Default. Open it from My Packages. Wireless: NEMESIS's Enhanced Phone Projection."

@@ -68,6 +68,7 @@ done
 # the package and its USB stick
 sed -e "s/@PACKAGE_VERSION@/$NV/" -e "s/@VERSION@/$V/" nemesis/pkg/NEMESIS.data.in > $B/pkg/NEMESIS.data
 cp -r nemesis/pkg/svc $B/pkg/
+cp icon/icon.png $B/pkg/icon.png   # favicon: the Store, My Packages and Package Manager
 chmod 755 $B/pkg/svc/*.sh
 P=$ID-v$V-nemesis-only-package.zip
 (cd $B/pkg && find . -exec touch -d '2026-01-01 00:00:00' {} + && find . -type f | LC_ALL=C sort | sed 's|^\./||' | TZ=UTC zip -X -D -q ../../../$P -@)

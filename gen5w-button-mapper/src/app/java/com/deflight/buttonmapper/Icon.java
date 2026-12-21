@@ -35,7 +35,7 @@ final class Icon extends View {
     static String kindOf(String v) {
         if (v == null || "off".equals(v)) return null;
         if (v.startsWith("aa_")) return aaKind(v.substring(3));
-        if ("homekey".equals(v) || "carhome".equals(v)) return "home";
+        if ("homekey".equals(v) || "carhome".equals(v) || "androidhome".equals(v)) return "home";
         if ("back".equals(v) || "carback".equals(v)) return "back";
         if ("maps".equals(v) || "waze".equals(v) || "googlemaps".equals(v)) return "nav";
         if ("music".equals(v) || "spotify".equals(v) || "tidal".equals(v) || "pandora".equals(v) || "amznmp3".equals(v) || "youtubemusic".equals(v)) return "note";

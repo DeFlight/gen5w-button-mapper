@@ -124,6 +124,15 @@ public final class Keys extends BroadcastReceiver {
         JSONObject saved = Choices.saved();
         String v = Choices.value(saved, slot);
         if ("carapp".equals(v)) { openCarApp(c, saved, slot); return; }
+        if ("androidhome".equals(v)) {   // Android's default home (a replacement home screen too), not the car's Home key
+            try {
+                c.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                note(c, slot + " -> Android's home screen");
+            } catch (Throwable t) {
+                note(c, slot + " -> Android's home screen failed: " + t);
+            }
+            return;
+        }
         if ("carhome".equals(v)) {   // a press with no binding (a star key's press): the home screen, as Android's HOME does
             try {
                 c.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

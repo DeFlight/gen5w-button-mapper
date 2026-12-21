@@ -3,8 +3,12 @@
 Button Mapper's NEMESIS version: the edits to the car's CarPlay app (HKMC_DiPO) and Android
 Auto app (HKMC_GPM), on a copy of the stock smali (porter deodex). Usage:
   edit.py <patched dir with HKMC_DiPO_smali and HKMC_GPM_smali>
-Each edit only adds a call into Button Mapper's own classes (com.deflight.bm.Dipo / Aa) and
-none touches a method NEMESIS's Enhanced Projection changes, so both can be installed.
+Each edit only adds a call into Button Mapper's own classes (com.deflight.bm.Dipo / Aa). NEMESIS
+refuses two packages that change the same method (LivePatch "Conflicts with"), so these stay off
+the methods other projection packages change: NEMESIS's Enhanced Projection, and JMK AutoPlay HUD
+0.6.4 (its packs change CarPlayService onCreate, onDestroy, onSession{Created,Started,Finalized,
+Details}, onModeChanged, onScreenStarted, oniAPSendMessage and GalReceiverService onCreate/onDestroy;
+issue #4). CarPlay's session start and end come from a listener (Dipo.created), not from edits.
 """
 import re, sys
 
@@ -41,10 +45,8 @@ def before_returns(code, ret='return-void'):
 
 D = root + '/HKMC_DiPO_smali/com/daudio/app/dipo/telechips/CarPlayService.smali'
 call = lambda m: ['move-object/from16 v0, p0', 'invoke-static {v0}, Lcom/deflight/bm/' + m + '(Ljava/lang/Object;)V']
-edit_method(D, 'onCreate()V', before_returns(call('Dipo;->created')))
-edit_method(D, 'onSessionStarted(I)V', at_start(call('Dipo;->sessionOn')))
-edit_method(D, 'onSessionFinalized(I)V', at_start(call('Dipo;->sessionOff')))
-edit_method(D, 'onSessionFailed()V', at_start(call('Dipo;->sessionOff')))
+# registerIntentFilter(): private, called once, from onCreate
+edit_method(D, 'registerIntentFilter()V', before_returns(call('Dipo;->created')))
 # CarPlay's Home and Back buttons and the Play/Pause toggle, declared to the phone at connection
 # (the HMG-API version changes createCarPlay's arguments 24, 26 and 27 in a hook): e.b.l(), the
 # one caller, passes PlayPause and false, false there; it passes PlayOrPause and true, true instead.
@@ -66,7 +68,6 @@ edit_method(G + 'protocol/GalReceiver.smali', 'registerKeyCodes([I)V',
 edit_method(G + 'protocol/InputSource.smali', 'translateKeycode(I)I',
             before_returns(['invoke-static {p1}, Lcom/deflight/bm/Aa;->translate(I)I', 'move-result p1'], ret='return p1'))
 S = G + 'service/GalReceiverService.smali'
-edit_method(S, 'onCreate()V', before_returns(call('Aa;->created')))
 edit_method(S, 'onConnected()V', at_start(call('Aa;->connected')))
 edit_method(S, 'onDisconnected(IZI)V', at_start(call('Aa;->disconnected')))
 print('edited')

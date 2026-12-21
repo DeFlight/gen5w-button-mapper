@@ -17,8 +17,9 @@ import java.lang.reflect.Method;
  * as a LivePatch. The patch adds calls to:
  *   GalReceiver.registerKeyCodes(int[])  -> keys(list): adds Home, Back and Play/Pause
  *   InputSource.translateKeycode(int)    -> translate(code) at its return: the Play/Pause mark to 85
- *   GalReceiverService.onCreate          -> created(service): keep it, listen for AA_KEY
- *   GalReceiverService.onConnected / onDisconnected(int, boolean, int) -> PHONE to the app
+ *   GalReceiverService.onConnected       -> connected(service): keep it, listen for AA_KEY, PHONE
+ *   GalReceiverService.onDisconnected(int, boolean, int) -> PHONE to the app
+ * (GalReceiverService.onCreate is left alone: other packages change it, issue #4.)
  * AA_KEY (extras key, code, delay; only from an app holding
  * com.deflight.buttonmapper.permission.OPEN): that key down, then up 100 ms later, the way the
  * car sends its own (GalConnectionManager.sessionSendKeyDownEvent / UpEvent).
@@ -48,11 +49,10 @@ public final class Aa {
         return code == PLAY_PAUSE_MARK ? PLAY_PAUSE : code;
     }
 
-    public static void created(Object s) {
+    static void created(Object s) {
         try {
             service = s;
             Context c = ((Context) s).getApplicationContext();
-            tell((Context) s, false);
             synchronized (Aa.class) {
                 if (registered) return;
                 registered = true;
@@ -74,7 +74,10 @@ public final class Aa {
         }
     }
 
-    public static void connected(Object s) { tell((Context) s, true); }
+    public static void connected(Object s) {
+        created(s);
+        tell((Context) s, true);
+    }
 
     public static void disconnected(Object s) { tell((Context) s, false); }
 

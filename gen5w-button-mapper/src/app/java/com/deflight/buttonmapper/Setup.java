@@ -535,8 +535,8 @@ public final class Setup extends Activity {
                     final int at = items[k];
                     boolean on = Choices.VALUES[at].equals(now);
                     LinearLayout t = new LinearLayout(this);
-                    t.setGravity(Gravity.CENTER);
-                    t.setPadding(dp(10), 0, dp(10), 0);
+                    t.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);   // icons in one column, names after them
+                    t.setPadding(dp(16), 0, dp(10), 0);
                     t.setBackgroundDrawable(on ? pressable(ACCENT, ACCENT_PRESSED, 0, dp(14))
                                                : pressable(CARD, CARD_PRESSED, CARD_EDGE, dp(14)));
                     String ik = Icon.kindOf(Choices.VALUES[at]);
@@ -547,7 +547,8 @@ public final class Setup extends Activity {
                     }
                     TextView tl = text(Choices.shortTitle(at), 18, on ? ON_ACCENT : TEXT, on ? bold : regular);
                     tl.setSingleLine(true);
-                    t.addView(tl);
+                    tl.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    t.addView(tl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                     t.setOnClickListener(new View.OnClickListener() {
                         @Override public void onClick(View v) { d.dismiss(); chose(s, at); }
                     });

@@ -141,6 +141,12 @@ public final class Keys extends BroadcastReceiver {
             note(c, slot + " -> end call (the car's end-call command)");
             return;
         }
+        if ("hud".equals(v)) {
+            // the head-up display on/off: the car's USM service, as Vehicle Settings does it, by the
+            // root service (NEMESIS) or the hook in the home menu (system user)
+            note(c, slot + (viaMenu(c, null, false, P + "MENU_HUD") ? " -> HUD on/off" : ": HUD on/off not sent (no answer)"));
+            return;
+        }
         if ("carback".equals(v)) {
             // the car's Back key, sent by the hook in the home menu from the car's button device; if
             // it doesn't answer, the broadcast that follows every back on the car (seen on a US
@@ -237,6 +243,7 @@ public final class Keys extends BroadcastReceiver {
     static boolean viaMenu(Context c, Intent what, boolean broadcast, String action) {
         if (Platform.NEMESIS) {   // the root service does it, as root (which the car treats like its home menu)
             if ((P + "MENU_BACK").equals(action)) return Daemon.done("back");
+            if ((P + "MENU_HUD").equals(action)) return Daemon.done("hud");
             if ((P + "MENU_KEY").equals(action)) return what != null && Daemon.done("key", what.getStringExtra("keycode"));
             return what != null && Daemon.done("open", what.toUri(Intent.URI_INTENT_SCHEME), broadcast ? "1" : "0");
         }

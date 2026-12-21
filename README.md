@@ -143,6 +143,7 @@ Screens (Home, Back, Navigation, Media, Phone, Assistant) bring Android Auto ont
 | Back | The car's own back, like the ‹ at the top left of the screen |
 | Answer | The car's own Call button press: answers an incoming call; during a call it does what the car's Call button does (holds or switches calls, or on some cars ends the call) |
 | Reject/End | Rejects an incoming call or ends the current one. It sends the car's own end-call command, which the car passes to CarPlay. Tested with CarPlay and Android Auto calls; with only Bluetooth, untested |
+| HUD On/Off | Turns the head-up display off, or back on, as the HUD switch in the car's Vehicle Settings does. Only on cars whose Vehicle Settings has that switch (tested on a US Ioniq 6); on others, such as the EV6, a press does nothing |
 | Car app | A screen on the car, picked from a list (see below) |
 
 **Car app** list:
@@ -267,6 +268,7 @@ The two versions do the same things in different ways.
 - **Next / Previous Track:** sent through the CarPlay app's own media commands.
 - **Seek, Tune, Preset and Home (Car):** HMG-API makes the car see that button pressed.
 - **Car app and Back (Car):** a hook in the car's home menu opens the screen as the menu itself does. The menu runs as the car's system, which some car screens require. Climate, Valet Mode, Notifications and Hyundai Pay are opened by the same signals the menu sends for them.
+- **HUD On/Off:** the same hook asks the car's settings service (USM) whether the HUD is on and sends the opposite, with the values the car's own Vehicle Settings uses.
 - **Choose my buttons:** the app reads the car's button list (its key layout) to know which buttons the model can have, then keeps the ones you check.
 - **Profiles:** a hook in the car's home menu hears the car's profile switch (its user profile service) and tells the app, which puts the old profile's buttons away and brings the new one's up. Names and pictures come from the same service.
 
@@ -275,6 +277,7 @@ The two versions do the same things in different ways.
 - **The buttons:** Button Mapper's own service, run as root by NEMESIS at boot, takes the car's button devices from Android only while a button is set, and gives Android an identical copy of each. Presses left on Default go to the copy untouched; the others it handles itself, including the stars.
 - **CarPlay and Android Auto:** NEMESIS's LivePatch adds Button Mapper's calls to the car's CarPlay app (`com.daudio.app.dipo`) and Android Auto app at install, fitted to the car's own copies: the chosen screens, Siri and Assistant, Home and Back, the Play/Pause toggle, and when a session starts and ends.
 - **Car app, Back and Home (Car), Seek, Tune and Preset:** the service opens the screen or sends the press as root, the way the car's home menu would.
+- **HUD On/Off:** the service asks the car's settings service (USM) as root, as above.
 - **Profiles:** the app listens to the car's user profile service itself.
 - **Settings** are kept by the service in a folder only root can read; the app reads and changes them through the service.
 

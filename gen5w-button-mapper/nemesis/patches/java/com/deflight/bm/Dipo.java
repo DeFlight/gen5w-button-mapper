@@ -16,11 +16,15 @@ import java.lang.reflect.Method;
 /**
  * Button Mapper (NEMESIS version) inside the car's CarPlay app, com.daudio.app.dipo: the
  * HMG-API version's hooks (hooks/Entry.java) as a LivePatch. The patch adds calls to:
- *   CarPlayService.onCreate          -> created(service): keep it, listen for REQUEST_UI
+ *   CarPlayService.registerIntentFilter (private, called once from onCreate)
+ *                                    -> created(service): keep it, listen for REQUEST_UI, and add a
+ *                                    stock listener (addCarPlayServiceListener) whose
+ *                                    onSessionStarted / onSessionFinalized / onSessionFailed
+ *                                    -> session(service, on): PHONE to the app
  *   CarPlayService.createCarPlay     sets its Home and Back arguments true and its playback
  *                                    config to PlayOrPause (no call here)
- *   CarPlayService.onSessionStarted / onSessionFinalized / onSessionFailed
- *                                    -> session(service, on): PHONE to the app
+ * onCreate and the session methods themselves are left alone: other packages change them, and
+ * NEMESIS refuses two packages that change the same method (issue #4).
  * REQUEST_UI (extras key, target, delay; only from an app holding
  * com.deflight.buttonmapper.permission.OPEN): a URL goes to requestUI(String), "#C:<name>"
  * presses that CarPlay button, "#Siri" starts Siri.
@@ -63,6 +67,7 @@ public final class Dipo {
                     }, Context.BIND_AUTO_CREATE);
                 }
             }
+            listen(s);
             Log.i(TAG, "CarPlay app: Button Mapper ready");
         } catch (Throwable t) {
             Log.e(TAG, "CarPlay app: Button Mapper not ready", t);
@@ -79,9 +84,26 @@ public final class Dipo {
         }
     }
 
-    public static void sessionOn(Object s) { session(s, true); }
-
-    public static void sessionOff(Object s) { session(s, false); }
+    /** a stock ICarPlayServiceListener (a proxy) that only answers the session's start and end */
+    static void listen(final Object s) throws Exception {
+        ClassLoader cl = s.getClass().getClassLoader();
+        Class<?> l = Class.forName("com.daudio.app.dipo.telechips.ICarPlayServiceListener", false, cl);
+        Object p = java.lang.reflect.Proxy.newProxyInstance(cl, new Class<?>[] { l }, new java.lang.reflect.InvocationHandler() {
+            @Override public Object invoke(Object proxy, Method m, Object[] a) {
+                String n = m.getName();
+                if (m.getDeclaringClass() == Object.class) {
+                    if ("equals".equals(n)) return proxy == a[0];
+                    if ("hashCode".equals(n)) return System.identityHashCode(proxy);
+                    if ("toString".equals(n)) return "ButtonMapper.CarPlayListener";
+                    return null;
+                }
+                if ("onSessionStarted".equals(n)) session(s, true);
+                else if ("onSessionFinalized".equals(n) || "onSessionFailed".equals(n)) session(s, false);
+                return null;
+            }
+        });
+        s.getClass().getMethod("addCarPlayServiceListener", l).invoke(s, p);
+    }
 
     static void request(String key, String url) {
         Object s = service;

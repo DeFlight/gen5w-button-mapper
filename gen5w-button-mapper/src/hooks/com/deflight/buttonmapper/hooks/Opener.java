@@ -19,6 +19,7 @@ import hmgapi.hook.ModContext;
  *   OPEN   extra "intent": an Intent to start (an activity), or with "broadcast" true to send
  *   MENU_BACK  Android's Back key, from the car's button device (the system user may inject it)
  *   MENU_KEY   extra "intent" with "keycode" (SEEK_UP ...): that key, the same way
+ *   MENU_HUD   the head-up display on/off (Hud: the car's USM service, as Vehicle Settings)
  * The result code 1 tells the app it was done; with no answer it does it itself.
  */
 final class Opener {
@@ -26,16 +27,22 @@ final class Opener {
 
     static final String PERMISSION = "com.deflight.buttonmapper.permission.OPEN";
     static final String OPEN = "com.deflight.buttonmapper.OPEN", BACK = "com.deflight.buttonmapper.MENU_BACK",
-            KEY = "com.deflight.buttonmapper.MENU_KEY";
+            KEY = "com.deflight.buttonmapper.MENU_KEY", HUD = "com.deflight.buttonmapper.MENU_HUD";
 
     static void install(final ModContext m, final Context c) {
         IntentFilter f = new IntentFilter();
         f.addAction(OPEN);
         f.addAction(BACK);
         f.addAction(KEY);
+        f.addAction(HUD);
         c.registerReceiver(new BroadcastReceiver() {
             @Override public void onReceive(Context ctx, Intent i) {
                 try {
+                    if (HUD.equals(i.getAction())) {
+                        m.log("home menu: " + Hud.toggle());
+                        setResultCode(1);
+                        return;
+                    }
                     if (KEY.equals(i.getAction())) {   // a car key (SEEK_UP ...) from the car's button device
                         Intent w = i.getParcelableExtra("intent");
                         String name = w == null ? null : w.getStringExtra("keycode");

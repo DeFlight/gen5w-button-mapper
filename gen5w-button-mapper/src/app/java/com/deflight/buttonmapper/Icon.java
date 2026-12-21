@@ -58,6 +58,7 @@ final class Icon extends View {
         if ("presetdown".equals(v)) return "chevdown";
         if ("custom".equals(v)) return "code";
         if ("carapp".equals(v)) return "grid";
+        if ("hud".equals(v)) return "hud";
         return "dot";
     }
 
@@ -201,6 +202,13 @@ final class Icon extends View {
                 r.set(x + g * (.04f + i * .52f), y + g * (.04f + j * .52f), x + g * (.04f + i * .52f) + q, y + g * (.04f + j * .52f) + q);
                 c.drawRoundRect(r, g * .08f, g * .08f, fill);
             }
+        } else if ("hud".equals(k)) {   // a windshield with the display in it
+            p.reset();
+            p.moveTo(x + g * .16f, y + g * .2f); p.lineTo(x + g * .84f, y + g * .2f);
+            p.lineTo(x + g * .96f, y + g * .8f); p.lineTo(x + g * .04f, y + g * .8f); p.close();
+            c.drawPath(p, stroke);
+            r.set(x + g * .34f, y + g * .38f, x + g * .66f, y + g * .58f);
+            c.drawRoundRect(r, g * .05f, g * .05f, fill);
         } else {
             c.drawCircle(x + g * .5f, y + g * .5f, g * .18f, fill);
         }

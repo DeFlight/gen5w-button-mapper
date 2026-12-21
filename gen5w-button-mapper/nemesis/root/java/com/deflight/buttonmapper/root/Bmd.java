@@ -37,7 +37,7 @@ import java.util.Date;
 public final class Bmd {
     private Bmd() {}
 
-    static final String VERSION = "1.3.2";
+    static final String VERSION = "1.3.5";
     static final String TAG = "ButtonMapperRoot", SOCKET = "deflight.buttonmapper";
     static final File DATA = new File("/data/local/deflight-buttonmapper");
     static Handler h;
@@ -223,6 +223,11 @@ public final class Bmd {
             return ok ? null : "!not opened";
         }
         if ("back".equals(op)) return Am.injectKey(KeyEvent.KEYCODE_BACK) ? null : "!Back not sent";
+        if ("hud".equals(op)) {   // the head-up display on/off, as Vehicle Settings does it
+            String r = Hud.toggle();
+            log(r);
+            return r;
+        }
         if ("key".equals(op)) {
             if (a.length < 2) return "!key needs a key";
             final String k = a[1];

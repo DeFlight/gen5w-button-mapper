@@ -58,7 +58,7 @@ final class Icon extends View {
         if ("presetdown".equals(v)) return "chevdown";
         if ("custom".equals(v)) return "code";
         if ("carapp".equals(v)) return "grid";
-        if ("hud".equals(v)) return "hud";
+        if ("hud".equals(v) || "hudmode".equals(v)) return "hud";
         return "dot";
     }
 

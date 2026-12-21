@@ -156,6 +156,11 @@ public final class Keys extends BroadcastReceiver {
             note(c, slot + (viaMenu(c, null, false, P + "MENU_HUD") ? " -> HUD on/off" : ": HUD on/off not sent (no answer)"));
             return;
         }
+        if ("hudmode".equals(v)) {
+            // the AR HUD's display mode, AR / standard (Hud.mode), the same two ways as HUD On/Off
+            note(c, slot + (viaMenu(c, null, false, P + "MENU_HUDMODE") ? " -> HUD AR/standard" : ": HUD AR/standard not sent (no answer)"));
+            return;
+        }
         if ("carback".equals(v)) {
             // the car's Back key, sent by the hook in the home menu from the car's button device; if
             // it doesn't answer, the broadcast that follows every back on the car (seen on a US
@@ -253,6 +258,7 @@ public final class Keys extends BroadcastReceiver {
         if (Platform.NEMESIS) {   // the root service does it, as root (which the car treats like its home menu)
             if ((P + "MENU_BACK").equals(action)) return Daemon.done("back");
             if ((P + "MENU_HUD").equals(action)) return Daemon.done("hud");
+            if ((P + "MENU_HUDMODE").equals(action)) return Daemon.done("hudmode");
             if ((P + "MENU_KEY").equals(action)) return what != null && Daemon.done("key", what.getStringExtra("keycode"));
             return what != null && Daemon.done("open", what.toUri(Intent.URI_INTENT_SCHEME), broadcast ? "1" : "0");
         }

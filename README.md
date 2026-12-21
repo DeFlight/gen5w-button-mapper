@@ -143,7 +143,8 @@ Screens (Home, Back, Navigation, Media, Phone, Assistant) bring Android Auto ont
 | Back | The car's own back, like the ‹ at the top left of the screen |
 | Answer | The car's own Call button press: answers an incoming call; during a call it does what the car's Call button does (holds or switches calls, or on some cars ends the call) |
 | Reject/End | Rejects an incoming call or ends the current one. It sends the car's own end-call command, which the car passes to CarPlay. Tested with CarPlay and Android Auto calls; with only Bluetooth, untested |
-| HUD On/Off | Turns the head-up display off, or back on, as the HUD switch in the car's Vehicle Settings does. Only on cars whose Vehicle Settings has that switch (tested on a US Ioniq 6); on others, such as the EV6, a press does nothing |
+| HUD On/Off | Turns the head-up display off, or back on, as the car's Vehicle Settings does: its Enable switch (Ioniq 6), or on an AR HUD (EV6) Display mode "off" and back to the mode it was in |
+| HUD AR/Standard | AR HUDs only (EV6): switches the HUD's Display mode between Augmented reality and Standard |
 | Car app | A screen on the car, picked from a list (see below) |
 
 **Car app** list:

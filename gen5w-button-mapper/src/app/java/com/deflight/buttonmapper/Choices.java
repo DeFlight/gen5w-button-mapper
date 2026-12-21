@@ -94,7 +94,7 @@ final class Choices {
         "spotify", "tidal", "audible", "pandora", "amznmp3", "youtubemusic", "waze", "googlemaps", "whatsapp", "claude",
         "aa_home", "aa_back", "aa_navigation", "aa_media", "aa_phone", "aa_assistant",
         "aa_playpause", "aa_play", "aa_pause", "aa_next", "aa_previous",
-        "carhome", "carback", "answercall", "endcall", "custom", "carapp", "hud", "androidhome", "off",
+        "carhome", "carback", "answercall", "endcall", "custom", "carapp", "hud", "hudmode", "androidhome", "off",
     };
     static final String[] TITLES = {
         "CarPlay: Home Button", "CarPlay: Back", "CarPlay: Maps", "CarPlay: Music", "CarPlay: Now Playing", "CarPlay: Podcasts",
@@ -105,7 +105,7 @@ final class Choices {
         "Android Auto: Home", "Android Auto: Back", "Android Auto: Navigation", "Android Auto: Media", "Android Auto: Phone",
         "Android Auto: Assistant", "Android Auto: Play/Pause", "Android Auto: Play", "Android Auto: Pause",
         "Android Auto: Next Track", "Android Auto: Previous Track",
-        "Home", "Back", "Answer", "Reject/End", "CarPlay: Custom", "Car app", "HUD On/Off", "Home screen (Android)", "Default",
+        "Home", "Back", "Answer", "Reject/End", "CarPlay: Custom", "Car app", "HUD On/Off", "HUD AR/Standard", "Home screen (Android)", "Default",
     };
 
     /*
@@ -123,7 +123,7 @@ final class Choices {
     static final String[] GROUPS = { "CarPlay", "Other CarPlay apps", "Media keys", "Car", "More" };
     static final int[][] GROUP_ITEMS = {
         range("homekey", "siri"), range("spotify", "claude"), range("playpause", "presetdown"),
-        pick("carhome", "androidhome", "carback", "answercall", "endcall", "hud", "carapp"), pick("custom", "off"),
+        pick("carhome", "androidhome", "carback", "answercall", "endcall", "hud", "hudmode", "carapp"), pick("custom", "off"),
     };
     /* the Android Auto side: Android Auto opens the last app used in each kind (navigation, media,
        phone); no app by name, and no Custom */
@@ -131,7 +131,7 @@ final class Choices {
     static final int[][] AA_GROUP_ITEMS = {
         range("aa_home", "aa_assistant"),
         concat(range("aa_playpause", "aa_previous"), range("seekup", "presetdown")),
-        pick("carhome", "androidhome", "carback", "answercall", "endcall", "hud", "carapp"), pick("off"),
+        pick("carhome", "androidhome", "carback", "answercall", "endcall", "hud", "hudmode", "carapp"), pick("off"),
     };
 
     static String[] groups(boolean aa) { return aa ? AA_GROUPS : GROUPS; }
@@ -183,7 +183,7 @@ final class Choices {
 
     /** a choice that works without a phone: Car app, the car's Home and Back, HUD On/Off, and the car's own media keys */
     static boolean needsPhone(String v) {
-        return !("off".equals(v) || "carapp".equals(v) || "hud".equals(v) || "androidhome".equals(v)
+        return !("off".equals(v) || "carapp".equals(v) || "hud".equals(v) || "hudmode".equals(v) || "androidhome".equals(v)
                 || carKey(v) != null || "carback".equals(v) || "endcall".equals(v));
     }
 
@@ -228,6 +228,7 @@ final class Choices {
         if (t.startsWith("Android Auto: ")) t = t.substring(14);
         if ("homekey".equals(VALUES[at])) t = "Home Button";
         if ("androidhome".equals(VALUES[at])) t = "Android Home";
+        if ("hudmode".equals(VALUES[at])) t = "HUD AR/Std";
         // the picker's buttons are narrow: "Amazon Music" -> "Amazon", "Previous Track" -> "Previous"
         if (t.endsWith(" Music") && t.length() > 6) t = t.substring(0, t.length() - 6);
         if (t.endsWith(" Track")) t = t.substring(0, t.length() - 6);
@@ -240,7 +241,7 @@ final class Choices {
         if ("custom".equals(VALUES[at])) return "Custom app";
         if ("carapp".equals(VALUES[at])) return "Car app";
         if (isAndroidAuto(VALUES[at])) return "Android Auto";
-        if ("carhome".equals(VALUES[at]) || "carback".equals(VALUES[at]) || "answercall".equals(VALUES[at]) || "endcall".equals(VALUES[at]) || "hud".equals(VALUES[at]) || "androidhome".equals(VALUES[at])) return "Car";
+        if ("carhome".equals(VALUES[at]) || "carback".equals(VALUES[at]) || "answercall".equals(VALUES[at]) || "endcall".equals(VALUES[at]) || "hud".equals(VALUES[at]) || "hudmode".equals(VALUES[at]) || "androidhome".equals(VALUES[at])) return "Car";
         for (int g = 0; g < GROUPS.length; g++)
             for (int i : GROUP_ITEMS[g]) if (i == at) return g == 1 ? "CarPlay app" : GROUPS[g];
         return "";

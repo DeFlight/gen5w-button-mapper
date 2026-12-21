@@ -224,7 +224,12 @@ public final class Bmd {
         }
         if ("back".equals(op)) return Am.injectKey(KeyEvent.KEYCODE_BACK) ? null : "!Back not sent";
         if ("hud".equals(op)) {   // the head-up display on/off, as Vehicle Settings does it
-            String r = Hud.toggle();
+            String r = Hud.toggle(DATA);
+            log(r);
+            return r;
+        }
+        if ("hudmode".equals(op)) {   // the AR HUD's AR / standard display mode
+            String r = Hud.mode(DATA);
             log(r);
             return r;
         }

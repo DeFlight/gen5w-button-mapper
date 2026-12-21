@@ -1,28 +1,90 @@
 package com.deflight.buttonmapper.hooks;
 
 import android.os.IBinder;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 
 /**
- * The head-up display on or off, as the car's own Vehicle Settings does it (HKMC_VehicleSetting,
- * 260507, the same on the US Ioniq 6 and EV6: HeadUpUtils and the HUD checkbox). Its "Enable
- * Head-Up Display" switch exists only for HUD type 0 (IUSMService.getHUD_Type(), isSupportEnable-
- * HeadUpDisplay); on, there, is getHUD_Enable() 1, and it sends setHUD_Enable(1) to turn it off,
- * setHUD_Enable(2) to turn it on. Other types (the EV6's is 2) have no switch in the car's settings,
- * so nothing is sent (issue #6). Needs a system caller (root, or the system user).
+ * The head-up display, as the car's own Vehicle Settings does it (HKMC_VehicleSetting 260507, the
+ * same code on the US Ioniq 6 and EV6). By HUD type (IUSMService.getHUD_Type()):
+ *   type 0  an "Enable Head-Up Display" switch: on is getHUD_Enable() 1; setHUD_Enable(1) turns
+ *           it off, setHUD_Enable(2) on (Ioniq 6).
+ *   type 2  the AR HUD's Display mode (EV6): getHUD_ModeStatus() / setHUD_ModeStatus(), 1 off
+ *           ("disable_hud"), 2 standard ("conventional_display_mode"), 3 AR ("ar_display_mode").
+ *           On/Off goes between off and the last mode it was in (kept in dir/hud-mode), AR/Standard
+ *           between 2 and 3 (issue #6).
+ * Other types: nothing is sent. Needs a system caller (root, or the system user).
  */
 final class Hud {
     private Hud() {}
 
-    /** turns it the other way: "HUD off", "HUD on", or why not */
-    static String toggle() throws Exception {
+    static final int OFF = 1, STANDARD = 2, AR = 3;
+
+    /** on/off: "HUD off", "HUD on", or why not */
+    static String toggle(File dir) throws Exception {
         Object usm = usm();
-        int enable = (Integer) usm.getClass().getMethod("getHUD_Enable").invoke(usm);
-        int type = (Integer) usm.getClass().getMethod("getHUD_Type").invoke(usm);
-        if (type != 0) return "HUD On/Off: not on this car (HUD type " + type + ", enable " + enable
-                + "; the car's own settings have no HUD switch for it)";
-        boolean on = enable == 1;
-        usm.getClass().getMethod("setHUD_Enable", int.class).invoke(usm, on ? 1 : 2);
-        return (on ? "HUD off" : "HUD on") + " (was enable " + enable + ", type " + type + ")";
+        int type = call(usm, "getHUD_Type");
+        if (type == 0) {
+            int enable = call(usm, "getHUD_Enable");
+            boolean on = enable == 1;
+            set(usm, "setHUD_Enable", on ? 1 : 2);
+            return (on ? "HUD off" : "HUD on") + " (type 0, was enable " + enable + ")";
+        }
+        if (type == 2) {
+            int mode = call(usm, "getHUD_ModeStatus");
+            if (mode == STANDARD || mode == AR) {
+                save(dir, mode);
+                set(usm, "setHUD_ModeStatus", OFF);
+                return "HUD off (type 2, was mode " + mode + ")";
+            }
+            int back = saved(dir);
+            set(usm, "setHUD_ModeStatus", back);
+            return "HUD on, " + (back == AR ? "AR" : "standard") + " (type 2, was mode " + mode + ")";
+        }
+        return "HUD On/Off: not on this car (HUD type " + type + ")";
+    }
+
+    /** AR/Standard (AR HUDs only): the other display mode, turning the HUD on if it was off */
+    static String mode(File dir) throws Exception {
+        Object usm = usm();
+        int type = call(usm, "getHUD_Type");
+        if (type != 2) return "HUD AR/Standard: not on this car (HUD type " + type + ", no AR mode)";
+        int mode = call(usm, "getHUD_ModeStatus");
+        int to = mode == AR ? STANDARD : mode == STANDARD ? AR : saved(dir);
+        save(dir, to);
+        set(usm, "setHUD_ModeStatus", to);
+        return "HUD " + (to == AR ? "AR" : "standard") + " (was mode " + mode + ")";
+    }
+
+    static int call(Object o, String m) throws Exception {
+        return (Integer) o.getClass().getMethod(m).invoke(o);
+    }
+
+    static void set(Object o, String m, int v) throws Exception {
+        o.getClass().getMethod(m, int.class).invoke(o, v);
+    }
+
+    /** the last mode the HUD was on in, standard when none was kept */
+    static int saved(File dir) {
+        try {
+            FileInputStream in = new FileInputStream(new File(dir, "hud-mode"));
+            int c = in.read();
+            in.close();
+            if (c == '0' + AR) return AR;
+        } catch (Exception e) {
+        }
+        return STANDARD;
+    }
+
+    static void save(File dir, int mode) {
+        try {
+            dir.mkdirs();
+            FileOutputStream out = new FileOutputStream(new File(dir, "hud-mode"));
+            out.write('0' + mode);
+            out.close();
+        } catch (Exception e) {
+        }
     }
 
     static Object usm() throws Exception {

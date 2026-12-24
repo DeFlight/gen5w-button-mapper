@@ -14,6 +14,8 @@ import java.io.FileOutputStream;
  *           ("disable_hud"), 2 standard ("conventional_display_mode"), 3 AR ("ar_display_mode").
  *           On/Off goes between off and the last mode it was in (kept in dir/hud-mode), AR/Standard
  *           between 2 and 3 (issue #6).
+ * Brightness (both types): getHUD_Brightness() / setHUD_Brightness(), 0..19 for the settings
+ * screen's levels 1..20; Brighter / Dimmer move one level.
  * Other types: nothing is sent. Needs a system caller (root, or the system user).
  */
 final class Hud {
@@ -55,6 +57,19 @@ final class Hud {
         save(dir, to);
         set(usm, "setHUD_ModeStatus", to);
         return "HUD " + (to == AR ? "AR" : "standard") + " (was mode " + mode + ")";
+    }
+
+    /** HUD brightness levels: Vehicle Settings' 20 (LEVEL_1..LEVEL_20), sent as 0..19 */
+    static final int MAX_BRIGHT = 19;
+
+    /** brighter (+1) or dimmer (-1) by one level, stopping at 1 and 20 */
+    static String bright(int step) throws Exception {
+        Object usm = usm();
+        int b = call(usm, "getHUD_Brightness");
+        if (b < 0 || b > MAX_BRIGHT) return "HUD brightness: not on this car (reads " + b + ")";
+        int to = Math.max(0, Math.min(MAX_BRIGHT, b + step));
+        if (to != b) set(usm, "setHUD_Brightness", to);
+        return "HUD brightness " + (to + 1) + " of " + (MAX_BRIGHT + 1) + " (was " + (b + 1) + ")";
     }
 
     static int call(Object o, String m) throws Exception {

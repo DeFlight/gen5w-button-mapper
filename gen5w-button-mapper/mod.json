@@ -1,7 +1,7 @@
 {
   "id": "gen5w-button-mapper",
   "name": "Gen5W Button Mapper",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "hmgapi": ">=1.0.0",
   "authors": [
     "DeFlight, LLC"
@@ -352,6 +352,12 @@
       "send": "call short"
     },
     {
+      "key": "custom",
+      "press": "hold",
+      "when": "settings.custom_hold_send=ptt",
+      "send": "ptt short"
+    },
+    {
       "key": "wheel_custom",
       "press": "hold",
       "when": "settings.wheel_custom_hold_send=seek_up",
@@ -398,6 +404,12 @@
       "press": "hold",
       "when": "settings.wheel_custom_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "wheel_custom",
+      "press": "hold",
+      "when": "settings.wheel_custom_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "home",
@@ -457,6 +469,13 @@
     },
     {
       "key": "home",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.home_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "home",
       "press": "hold",
       "when": "settings.home_hold_send=seek_up",
       "send": "seek_up short"
@@ -502,6 +521,12 @@
       "press": "hold",
       "when": "settings.home_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "home",
+      "press": "hold",
+      "when": "settings.home_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "map",
@@ -561,6 +586,13 @@
     },
     {
       "key": "map",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.map_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "map",
       "press": "hold",
       "when": "settings.map_hold_send=seek_up",
       "send": "seek_up short"
@@ -606,6 +638,12 @@
       "press": "hold",
       "when": "settings.map_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "map",
+      "press": "hold",
+      "when": "settings.map_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "navi",
@@ -665,6 +703,13 @@
     },
     {
       "key": "navi",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.navi_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "navi",
       "press": "hold",
       "when": "settings.navi_hold_send=seek_up",
       "send": "seek_up short"
@@ -710,6 +755,12 @@
       "press": "hold",
       "when": "settings.navi_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "navi",
+      "press": "hold",
+      "when": "settings.navi_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "media",
@@ -769,6 +820,13 @@
     },
     {
       "key": "media",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.media_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "media",
       "press": "hold",
       "when": "settings.media_hold_send=seek_up",
       "send": "seek_up short"
@@ -814,6 +872,12 @@
       "press": "hold",
       "when": "settings.media_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "media",
+      "press": "hold",
+      "when": "settings.media_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "radio",
@@ -873,6 +937,13 @@
     },
     {
       "key": "radio",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.radio_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "radio",
       "press": "hold",
       "when": "settings.radio_hold_send=seek_up",
       "send": "seek_up short"
@@ -918,6 +989,12 @@
       "press": "hold",
       "when": "settings.radio_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "radio",
+      "press": "hold",
+      "when": "settings.radio_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "phone",
@@ -977,6 +1054,13 @@
     },
     {
       "key": "phone",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.phone_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "phone",
       "press": "hold",
       "when": "settings.phone_hold_send=seek_up",
       "send": "seek_up short"
@@ -1022,6 +1106,12 @@
       "press": "hold",
       "when": "settings.phone_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "phone",
+      "press": "hold",
+      "when": "settings.phone_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "setup",
@@ -1081,6 +1171,13 @@
     },
     {
       "key": "setup",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.setup_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "setup",
       "press": "hold",
       "when": "settings.setup_hold_send=seek_up",
       "send": "seek_up short"
@@ -1126,6 +1223,12 @@
       "press": "hold",
       "when": "settings.setup_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "setup",
+      "press": "hold",
+      "when": "settings.setup_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "seek_up",
@@ -1185,6 +1288,13 @@
     },
     {
       "key": "seek_up",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.seek_up_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "seek_up",
       "press": "hold",
       "when": "settings.seek_up_hold_send=seek_up",
       "send": "seek_up short"
@@ -1230,6 +1340,12 @@
       "press": "hold",
       "when": "settings.seek_up_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "seek_up",
+      "press": "hold",
+      "when": "settings.seek_up_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "seek_down",
@@ -1289,6 +1405,13 @@
     },
     {
       "key": "seek_down",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.seek_down_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "seek_down",
       "press": "hold",
       "when": "settings.seek_down_hold_send=seek_up",
       "send": "seek_up short"
@@ -1334,6 +1457,12 @@
       "press": "hold",
       "when": "settings.seek_down_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "seek_down",
+      "press": "hold",
+      "when": "settings.seek_down_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "tune_up",
@@ -1393,6 +1522,13 @@
     },
     {
       "key": "tune_up",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.tune_up_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "tune_up",
       "press": "hold",
       "when": "settings.tune_up_hold_send=seek_up",
       "send": "seek_up short"
@@ -1438,6 +1574,12 @@
       "press": "hold",
       "when": "settings.tune_up_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "tune_up",
+      "press": "hold",
+      "when": "settings.tune_up_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "tune_down",
@@ -1497,6 +1639,13 @@
     },
     {
       "key": "tune_down",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.tune_down_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "tune_down",
       "press": "hold",
       "when": "settings.tune_down_hold_send=seek_up",
       "send": "seek_up short"
@@ -1542,6 +1691,12 @@
       "press": "hold",
       "when": "settings.tune_down_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "tune_down",
+      "press": "hold",
+      "when": "settings.tune_down_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "mode",
@@ -1601,6 +1756,13 @@
     },
     {
       "key": "mode",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.mode_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "mode",
       "press": "hold",
       "when": "settings.mode_hold_send=seek_up",
       "send": "seek_up short"
@@ -1646,6 +1808,12 @@
       "press": "hold",
       "when": "settings.mode_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "mode",
+      "press": "hold",
+      "when": "settings.mode_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "call",
@@ -1705,6 +1873,13 @@
     },
     {
       "key": "call",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.call_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "call",
       "press": "hold",
       "when": "settings.call_hold_send=seek_up",
       "send": "seek_up short"
@@ -1750,6 +1925,12 @@
       "press": "hold",
       "when": "settings.call_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "call",
+      "press": "hold",
+      "when": "settings.call_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "ptt",
@@ -1809,6 +1990,13 @@
     },
     {
       "key": "ptt",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.ptt_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "ptt",
       "press": "hold",
       "when": "settings.ptt_hold_send=seek_up",
       "send": "seek_up short"
@@ -1854,6 +2042,12 @@
       "press": "hold",
       "when": "settings.ptt_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "ptt",
+      "press": "hold",
+      "when": "settings.ptt_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "mute",
@@ -1913,6 +2107,13 @@
     },
     {
       "key": "mute",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.mute_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "mute",
       "press": "hold",
       "when": "settings.mute_hold_send=seek_up",
       "send": "seek_up short"
@@ -1958,6 +2159,12 @@
       "press": "hold",
       "when": "settings.mute_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "mute",
+      "press": "hold",
+      "when": "settings.mute_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "channel_up",
@@ -2017,6 +2224,13 @@
     },
     {
       "key": "channel_up",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.channel_up_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "channel_up",
       "press": "hold",
       "when": "settings.channel_up_hold_send=seek_up",
       "send": "seek_up short"
@@ -2062,6 +2276,12 @@
       "press": "hold",
       "when": "settings.channel_up_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "channel_up",
+      "press": "hold",
+      "when": "settings.channel_up_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "channel_down",
@@ -2121,6 +2341,13 @@
     },
     {
       "key": "channel_down",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.channel_down_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "channel_down",
       "press": "hold",
       "when": "settings.channel_down_hold_send=seek_up",
       "send": "seek_up short"
@@ -2166,6 +2393,12 @@
       "press": "hold",
       "when": "settings.channel_down_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "channel_down",
+      "press": "hold",
+      "when": "settings.channel_down_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "poi",
@@ -2225,6 +2458,13 @@
     },
     {
       "key": "poi",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.poi_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "poi",
       "press": "hold",
       "when": "settings.poi_hold_send=seek_up",
       "send": "seek_up short"
@@ -2270,6 +2510,12 @@
       "press": "hold",
       "when": "settings.poi_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "poi",
+      "press": "hold",
+      "when": "settings.poi_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "connect",
@@ -2329,6 +2575,13 @@
     },
     {
       "key": "connect",
+      "press": "short",
+      "stock": "replace",
+      "when": "settings.connect_send=ptt",
+      "send": "ptt short"
+    },
+    {
+      "key": "connect",
       "press": "hold",
       "when": "settings.connect_hold_send=seek_up",
       "send": "seek_up short"
@@ -2374,6 +2627,12 @@
       "press": "hold",
       "when": "settings.connect_hold_send=call",
       "send": "call short"
+    },
+    {
+      "key": "connect",
+      "press": "hold",
+      "when": "settings.connect_hold_send=ptt",
+      "send": "ptt short"
     },
     {
       "key": "custom",

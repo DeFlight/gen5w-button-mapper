@@ -46,7 +46,7 @@ final class Icon extends View {
         if ("messages".equals(v) || "whatsapp".equals(v) || "claude".equals(v)) return "bubble";
         if ("calendar".equals(v)) return "calendar";
         if ("settings".equals(v)) return "gear";
-        if ("siri".equals(v)) return "mic";
+        if ("siri".equals(v) || "carvoice".equals(v)) return "mic";
         if ("playpause".equals(v)) return "playpause";
         if ("next".equals(v)) return "next";
         if ("previous".equals(v)) return "prev";
@@ -58,7 +58,7 @@ final class Icon extends View {
         if ("presetdown".equals(v)) return "chevdown";
         if ("custom".equals(v)) return "code";
         if ("carapp".equals(v)) return "grid";
-        if ("hud".equals(v) || "hudmode".equals(v)) return "hud";
+        if ("hud".equals(v) || "hudmode".equals(v) || "hudup".equals(v) || "huddown".equals(v)) return "hud";
         return "dot";
     }
 

@@ -117,6 +117,7 @@ public final class Keys extends BroadcastReceiver {
         CAR_KEYCODES.put("channel_up", "CHANNEL_UP");
         CAR_KEYCODES.put("channel_down", "CHANNEL_DOWN");
         CAR_KEYCODES.put("call", "CALL");
+        CAR_KEYCODES.put("ptt", "SHORTCUT_PTT");
     }
 
     /** does what the owner picked for this slot */
@@ -159,6 +160,12 @@ public final class Keys extends BroadcastReceiver {
         if ("hudmode".equals(v)) {
             // the AR HUD's display mode, AR / standard (Hud.mode), the same two ways as HUD On/Off
             note(c, slot + (viaMenu(c, null, false, P + "MENU_HUDMODE") ? " -> HUD AR/standard" : ": HUD AR/standard not sent (no answer)"));
+            return;
+        }
+        if ("hudup".equals(v) || "huddown".equals(v)) {
+            // HUD brightness one level (Hud.bright), the same two ways as HUD On/Off
+            boolean up = "hudup".equals(v);
+            note(c, slot + (viaMenu(c, null, false, P + (up ? "MENU_HUDUP" : "MENU_HUDDOWN")) ? (up ? " -> HUD brighter" : " -> HUD dimmer") : ": HUD brightness not sent (no answer)"));
             return;
         }
         if ("carback".equals(v)) {
@@ -259,6 +266,8 @@ public final class Keys extends BroadcastReceiver {
             if ((P + "MENU_BACK").equals(action)) return Daemon.done("back");
             if ((P + "MENU_HUD").equals(action)) return Daemon.done("hud");
             if ((P + "MENU_HUDMODE").equals(action)) return Daemon.done("hudmode");
+            if ((P + "MENU_HUDUP").equals(action)) return Daemon.done("hudup");
+            if ((P + "MENU_HUDDOWN").equals(action)) return Daemon.done("huddown");
             if ((P + "MENU_KEY").equals(action)) return what != null && Daemon.done("key", what.getStringExtra("keycode"));
             return what != null && Daemon.done("open", what.toUri(Intent.URI_INTENT_SCHEME), broadcast ? "1" : "0");
         }

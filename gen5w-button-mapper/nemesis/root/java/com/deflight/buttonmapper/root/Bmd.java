@@ -37,7 +37,7 @@ import java.util.Date;
 public final class Bmd {
     private Bmd() {}
 
-    static final String VERSION = "1.3.5";
+    static final String VERSION = "1.3.6";
     static final String TAG = "ButtonMapperRoot", SOCKET = "deflight.buttonmapper";
     static final File DATA = new File("/data/local/deflight-buttonmapper");
     static Handler h;
@@ -230,6 +230,11 @@ public final class Bmd {
         }
         if ("hudmode".equals(op)) {   // the AR HUD's AR / standard display mode
             String r = Hud.mode(DATA);
+            log(r);
+            return r;
+        }
+        if ("hudup".equals(op) || "huddown".equals(op)) {   // HUD brightness, one level
+            String r = Hud.bright("hudup".equals(op) ? 1 : -1);
             log(r);
             return r;
         }

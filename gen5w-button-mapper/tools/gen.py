@@ -62,6 +62,12 @@ CHOICES = [
     ("endcall", "Reject/End"),
     ("custom", "CarPlay: Custom"),
     ("carapp", "Car app"),
+    ("hud", "HUD On/Off"),
+    ("hudmode", "HUD AR/Standard"),
+    ("androidhome", "Home screen (Android)"),
+    ("carvoice", "Car Voice"),
+    ("hudup", "HUD Brighter"),
+    ("huddown", "HUD Dimmer"),
     ("off", "Default"),
 ]
 
@@ -82,7 +88,7 @@ STARS = ("custom", "wheel_custom")
 # (value of <slot>_send, the press HMG-API makes the car see)
 CAR_KEYS = (("seek_up", "seek_up short"), ("seek_down", "seek_down short"), ("tune_up", "tune_up short"),
             ("tune_down", "tune_down short"), ("channel_up", "channel_up short"), ("channel_down", "channel_down short"),
-            ("home", "home short"), ("call", "call short"))
+            ("home", "home short"), ("call", "call short"), ("ptt", "ptt short"))
 
 CUSTOM_HELP = ("Used when this press is set to CarPlay: Custom. The CarPlay screen's name as the phone "
                "knows it, e.g. maps, music, nowplaying, mobilephone, calshow. Spaces and new lines are "

@@ -21,6 +21,7 @@ import hmgapi.hook.ModContext;
  *   MENU_KEY   extra "intent" with "keycode" (SEEK_UP ...): that key, the same way
  *   MENU_HUD   the head-up display on/off (Hud: the car's USM service, as Vehicle Settings)
  *   MENU_HUDMODE the AR HUD's AR / standard display mode (Hud.mode)
+ *   MENU_HUDUP / MENU_HUDDOWN  HUD brightness one level up / down (Hud.bright)
  * The result code 1 tells the app it was done; with no answer it does it itself.
  */
 final class Opener {
@@ -29,7 +30,8 @@ final class Opener {
     static final String PERMISSION = "com.deflight.buttonmapper.permission.OPEN";
     static final String OPEN = "com.deflight.buttonmapper.OPEN", BACK = "com.deflight.buttonmapper.MENU_BACK",
             KEY = "com.deflight.buttonmapper.MENU_KEY", HUD = "com.deflight.buttonmapper.MENU_HUD",
-            HUDMODE = "com.deflight.buttonmapper.MENU_HUDMODE";
+            HUDMODE = "com.deflight.buttonmapper.MENU_HUDMODE",
+            HUDUP = "com.deflight.buttonmapper.MENU_HUDUP", HUDDOWN = "com.deflight.buttonmapper.MENU_HUDDOWN";
 
     static void install(final ModContext m, final Context c) {
         IntentFilter f = new IntentFilter();
@@ -38,6 +40,8 @@ final class Opener {
         f.addAction(KEY);
         f.addAction(HUD);
         f.addAction(HUDMODE);
+        f.addAction(HUDUP);
+        f.addAction(HUDDOWN);
         c.registerReceiver(new BroadcastReceiver() {
             @Override public void onReceive(Context ctx, Intent i) {
                 try {
@@ -48,6 +52,11 @@ final class Opener {
                     }
                     if (HUDMODE.equals(i.getAction())) {
                         m.log("home menu: " + Hud.mode(c.getFilesDir()));
+                        setResultCode(1);
+                        return;
+                    }
+                    if (HUDUP.equals(i.getAction()) || HUDDOWN.equals(i.getAction())) {
+                        m.log("home menu: " + Hud.bright(HUDUP.equals(i.getAction()) ? 1 : -1));
                         setResultCode(1);
                         return;
                     }

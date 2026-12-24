@@ -32,7 +32,7 @@ final class Store {
             "mode", "call", "ptt", "mute", "channel_up", "channel_down",
             "poi", "connect");
     /** the car keys a press may send (Choices.carKey) */
-    static final List<String> SENDS = Arrays.asList("seek_up", "seek_down", "tune_up", "tune_down", "channel_up", "channel_down", "home", "call");
+    static final List<String> SENDS = Arrays.asList("seek_up", "seek_down", "tune_up", "tune_down", "channel_up", "channel_down", "home", "call", "ptt");
 
     static final class Binding {
         final String key, press, broadcast, send;

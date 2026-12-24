@@ -140,11 +140,14 @@ Screens (Home, Back, Navigation, Media, Phone, Assistant) bring Android Auto ont
 | Choice | What it does |
 |---|---|
 | Home | The car's own HOME button |
+| Home screen (Android) | Android's home screen: a replacement home screen (e.g. a Gen5WLauncher theme) if one is set, else the car's |
 | Back | The car's own back, like the ‹ at the top left of the screen |
 | Answer | The car's own Call button press: answers an incoming call; during a call it does what the car's Call button does (holds or switches calls, or on some cars ends the call) |
 | Reject/End | Rejects an incoming call or ends the current one. It sends the car's own end-call command, which the car passes to CarPlay. Tested with CarPlay and Android Auto calls; with only Bluetooth, untested |
 | HUD On/Off | Turns the head-up display off, or back on, as the car's Vehicle Settings does: its Enable switch (Ioniq 6), or on an AR HUD (EV6) Display mode "off" and back to the mode it was in |
+| Car Voice | The car's own Voice button press: the car's voice recognition. (With CarPlay or Android Auto, a hold of the car's real Voice button is Siri or Google Assistant; CarPlay: Siri and Android Auto: Assistant are their own choices) |
 | HUD AR/Standard | AR HUDs only (EV6): switches the HUD's Display mode between Augmented reality and Standard |
+| HUD Brighter / HUD Dimmer | The HUD's brightness one level up or down (the car's 20 levels), as Vehicle Settings' brightness setting does |
 | Car app | A screen on the car, picked from a list (see below) |
 
 **Car app** list:
@@ -270,6 +273,7 @@ The two versions do the same things in different ways.
 - **Seek, Tune, Preset and Home (Car):** HMG-API makes the car see that button pressed.
 - **Car app and Back (Car):** a hook in the car's home menu opens the screen as the menu itself does. The menu runs as the car's system, which some car screens require. Climate, Valet Mode, Notifications and Hyundai Pay are opened by the same signals the menu sends for them.
 - **HUD On/Off:** the same hook asks the car's settings service (USM) whether the HUD is on and sends the opposite, with the values the car's own Vehicle Settings uses.
+- **HUD Brighter / Dimmer:** the same way, reading the HUD's brightness level and setting the next one.
 - **Choose my buttons:** the app reads the car's button list (its key layout) to know which buttons the model can have, then keeps the ones you check.
 - **Profiles:** a hook in the car's home menu hears the car's profile switch (its user profile service) and tells the app, which puts the old profile's buttons away and brings the new one's up. Names and pictures come from the same service.
 

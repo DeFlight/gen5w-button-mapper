@@ -230,7 +230,9 @@ final class Choices {
         if (t.startsWith("CarPlay: ")) t = t.substring(9);
         if (t.startsWith("Android Auto: ")) t = t.substring(14);
         if ("homekey".equals(VALUES[at])) t = "Home Button";
-        if ("androidhome".equals(VALUES[at])) t = "Android Home";
+        if ("androidhome".equals(VALUES[at])) t = "Launcher";
+        if ("hudup".equals(VALUES[at])) t = "HUD Bright";
+        if ("huddown".equals(VALUES[at])) t = "HUD Dim";
         if ("hudmode".equals(VALUES[at])) t = "HUD AR/Std";
         // the picker's buttons are narrow: "Amazon Music" -> "Amazon", "Previous Track" -> "Previous"
         if (t.endsWith(" Music") && t.length() > 6) t = t.substring(0, t.length() - 6);

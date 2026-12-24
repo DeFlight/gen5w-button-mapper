@@ -1,6 +1,6 @@
 # Gen5W Button Mapper
 
-Choose what your car's buttons do, on Hyundai, Kia and Genesis cars with a Gen5W head unit: as an [HMG-API](https://github.com/Open-HMG/HMG-API) mod or as a NEMESIS package on its own. On the car it's called **Button Mapper**. Every button gets two choices: one for a short **press** and one for a **hold** (about 0.8 s). Each can open a CarPlay or Android Auto screen, send a media key, open any screen on the car, or stay what the car does on its own (**Default**, which is where everything starts).
+Choose what your car's buttons do, on Hyundai, Kia and Genesis cars with a Gen5W head unit: as an [HMG-API](https://github.com/Open-HMG/HMG-API) mod or as a NEMESIS package on its own. On the car it's called **Button Mapper**. Every button gets two choices: one for a short **press** and one for a **hold** (about 0.8 s). Each can open a CarPlay or Android Auto screen, send a media key, start the car's voice recognition, control the head-up display, open any screen on the car, or stay what the car does on its own (**Default**, which is where everything starts).
 
 By DeFlight, LLC.
 
@@ -109,13 +109,13 @@ Every choice works for a star's press, including Seek, Tune and Preset, which th
 | Maps, Music, Now Playing, Podcasts, Audiobooks, Phone, Messages, Calendar, Settings | That CarPlay screen |
 | Siri | Starts Siri, as the steering wheel's voice button does |
 
-**Other CarPlay apps** (needs a phone connected): Spotify, Tidal, Audible, Pandora, Amazon Music, YouTube Music, Waze, Google Maps, WhatsApp and Claude, if the app is on the iPhone. They show a generic icon; the apps' logos belong to their owners.
+**Other CarPlay apps** (needs a phone connected): Spotify, Tidal, Audible, Pandora, Amazon (Amazon Music), YouTube (YouTube Music), Waze, Google Maps, WhatsApp and Claude, if the app is on the iPhone. They show a generic icon; the apps' logos belong to their owners.
 
 **Media keys:**
 
 | Choice | What it does |
 |---|---|
-| Play/Pause, Next Track, Previous Track | CarPlay's media keys (needs a phone connected) |
+| Play/Pause, Next, Previous | CarPlay's media keys (needs a phone connected) |
 | Seek Up / Seek Down | The car's own SEEK press, in whatever is playing: radio, USB, Bluetooth or CarPlay. Works without a phone |
 | Tune Up / Tune Down | The car's own TUNE press. Works without a phone |
 | Preset Up / Preset Down | The steering wheel's ∧ / ∨ press. In the radio this changes presets or seeks, depending on the car's own ∧ / ∨ setting. Works without a phone |
@@ -129,7 +129,7 @@ Play and Pause can't be separate choices. When CarPlay connects, the car tells t
 | Home, Back | Android Auto's own home and back |
 | Navigation, Media, Phone | That Android Auto screen, with the last app used for it |
 | Assistant | Starts Google Assistant, as the steering wheel's voice button does |
-| Play/Pause, Play, Pause, Next Track, Previous Track | Android Auto's media keys |
+| Play/Pause, Play, Pause, Next, Previous | Android Auto's media keys |
 
 ![The picker on the Android Auto side](docs/img/picker-android-auto.png)
 
@@ -140,15 +140,19 @@ Screens (Home, Back, Navigation, Media, Phone, Assistant) bring Android Auto ont
 | Choice | What it does |
 |---|---|
 | Home | The car's own HOME button |
-| Home screen (Android) | Android's home screen: a replacement home screen (e.g. a Gen5WLauncher theme) if one is set, else the car's |
+| Launcher | Android's home screen: a replacement home screen (for example a Gen5WLauncher theme) if one is set, else the car's own |
 | Back | The car's own back, like the ‹ at the top left of the screen |
 | Answer | The car's own Call button press: answers an incoming call; during a call it does what the car's Call button does (holds or switches calls, or on some cars ends the call) |
 | Reject/End | Rejects an incoming call or ends the current one. It sends the car's own end-call command, which the car passes to CarPlay. Tested with CarPlay and Android Auto calls; with only Bluetooth, untested |
-| HUD On/Off | Turns the head-up display off, or back on, as the car's Vehicle Settings does: its Enable switch (Ioniq 6), or on an AR HUD (EV6) Display mode "off" and back to the mode it was in |
-| Voice | The car's own Voice button press: the car's voice recognition. (With CarPlay or Android Auto, a hold of the car's real Voice button is Siri or Google Assistant; CarPlay: Siri and Android Auto: Assistant are their own choices) |
-| HUD AR/Standard | AR HUDs only (EV6): switches the HUD's Display mode between Augmented reality and Standard |
-| HUD Bright / HUD Dim | The HUD's brightness one level up or down (the car's 20 levels), as Vehicle Settings' brightness setting does. Made from the Ioniq 6's and EV6's Vehicle Settings (US, 260507); it may not work on other cars. If it doesn't, the log says `HUD brightness: not on this car`; please open an issue with your car and the log |
+| Voice | The car's own Voice button press: starts the car's voice recognition, also with CarPlay or Android Auto connected. For Siri or Google Assistant, pick **Siri** (CarPlay) or **Assistant** (Android Auto) |
+| HUD On/Off | Turns the head-up display off, or back on, as the car's Vehicle Settings does: the Enable switch (Ioniq 6), or on an AR HUD (EV6) Display mode Off, then back to the mode it was in |
+| HUD AR/Std | AR HUDs only (EV6): switches the HUD's Display mode between Augmented reality and Standard. On a HUD without AR it does nothing |
+| HUD Bright | The HUD's brightness one level up, as Vehicle Settings' brightness setting does (the car has 20 levels; stops at the top) |
+| HUD Dim | The HUD's brightness one level down (stops at the bottom) |
 | Car app | A screen on the car, picked from a list (see below) |
+
+> [!NOTE]
+> **The HUD choices may not work on your car.** They're made from the Vehicle Settings app of a US Ioniq 6 and a US EV6 (firmware 260507), and tested on those two. Other cars with a HUD probably work the same way, but haven't been checked. If one does nothing, `bmd.log` (NEMESIS only) or the HMG-API app's log says why, for example `not on this car`. Please [report it](../../issues/new?template=bug-report.yml) with your car and the log.
 
 **Car app** list:
 
@@ -167,13 +171,15 @@ They open the way the car's home menu opens them.
 
 ## Buttons that can't be set
 
+Only the buttons on the setup screen can be set, in both versions. Every other button always does what the car does: the HMG-API version never takes it, and the NEMESIS-only service passes it on to the car untouched.
+
 | Button | Why |
 |---|---|
 | **Volume** (knob, wheel + / −) | Left alone on purpose, so you always have volume control |
-| **Power** | HMG-API never lets a mod take it |
-| **SOS** (overhead emergency call) | HMG-API never lets a mod take it. Your emergency call always works |
+| **Power** | Left alone on purpose. HMG-API also never lets a mod take it |
+| **SOS** (overhead emergency call) | Left alone on purpose, so your emergency call always works. HMG-API also never lets a mod take it |
 | **N1 / N2 and N Grin Shift** (N cars) | They don't reach the head unit as button presses. An Elantra N's button log showed no presses from them, and none of the 187 car models' button lists on that software has them. They go to the car itself, so no mod can use them |
-| **Drive mode, climate panel buttons, POI CALL, TMU CALL and anything else not on the setup screen** | Either they aren't in the head unit's button list, or HMG-API has no name for them, so no mod can use them |
+| **Drive mode, climate panel buttons, POI CALL, TMU CALL and anything else not on the setup screen** | Either they aren't in the head unit's button list, or they aren't among the buttons Button Mapper knows, so it can't set them |
 
 HOME **can** be set. If you change it, the ⌂ at the top of the screen still takes you home.
 
@@ -214,6 +220,7 @@ HOME **can** be set. If you change it, the ⌂ at the top of the screen still ta
 | 2025 Hyundai Ioniq 6 Limited (US) | CEEV.USA.0000.V015.012.260507 | With HMG-API 1.1.0-rc.4 |
 | 2025 Hyundai Ioniq 6 Limited (US), wireless with Enhanced Phone Projection 3.1.1 | CEEV.USA.0000.V015.012.260507 | NEMESIS only |
 | Kia EV6 (US), Android Auto (Home, Back, Play/Pause, calls) | 260507 | With HMG-API |
+| Kia EV6 GT-Line (US), AR HUD (HUD On/Off, HUD AR/Std) | 260507 | NEMESIS only |
 
 **Should work on** other cars that meet the requirements above. The Common list in Car app follows the US Ioniq 6's home menu. On other cars, items whose app isn't installed don't show, and the rest are under Other apps.
 
@@ -270,10 +277,10 @@ The two versions do the same things in different ways.
 - **Home Button and Back (CarPlay):** the car normally tells the phone it has only play/pause and previous/next buttons. The mod adds Home and Back to that list when CarPlay connects.
 - **Play/Pause:** the car declares separate Play and Pause buttons, which the phone ignores. The mod declares the Play/Pause toggle instead.
 - **Next / Previous Track:** sent through the CarPlay app's own media commands.
-- **Seek, Tune, Preset and Home (Car):** HMG-API makes the car see that button pressed.
+- **Seek, Tune, Preset, and Home, Answer and Voice (Car):** HMG-API makes the car see that button pressed.
 - **Car app and Back (Car):** a hook in the car's home menu opens the screen as the menu itself does. The menu runs as the car's system, which some car screens require. Climate, Valet Mode, Notifications and Hyundai Pay are opened by the same signals the menu sends for them.
-- **HUD On/Off:** the same hook asks the car's settings service (USM) whether the HUD is on and sends the opposite, with the values the car's own Vehicle Settings uses.
-- **HUD Brighter / Dimmer:** the same way, reading the HUD's brightness level and setting the next one.
+- **HUD On/Off, HUD AR/Std, HUD Bright and HUD Dim:** the same hook asks the car's settings service (USM) for the HUD's type, state or brightness level and sends the next one, with the values the car's own Vehicle Settings uses.
+- **Launcher:** the app opens Android's home screen, as Android's own Home does.
 - **Choose my buttons:** the app reads the car's button list (its key layout) to know which buttons the model can have, then keeps the ones you check.
 - **Profiles:** a hook in the car's home menu hears the car's profile switch (its user profile service) and tells the app, which puts the old profile's buttons away and brings the new one's up. Names and pictures come from the same service.
 
@@ -281,8 +288,9 @@ The two versions do the same things in different ways.
 
 - **The buttons:** Button Mapper's own service, run as root by NEMESIS at boot, takes the car's button devices from Android only while a button is set, and gives Android an identical copy of each. Presses left on Default go to the copy untouched; the others it handles itself, including the stars.
 - **CarPlay and Android Auto:** NEMESIS's LivePatch adds Button Mapper's calls to the car's CarPlay app (`com.daudio.app.dipo`) and Android Auto app at install, fitted to the car's own copies: the chosen screens, Siri and Assistant, Home and Back, the Play/Pause toggle, and when a session starts and ends.
-- **Car app, Back and Home (Car), Seek, Tune and Preset:** the service opens the screen or sends the press as root, the way the car's home menu would.
-- **HUD On/Off:** the service asks the car's settings service (USM) as root, as above.
+- **Car app, Back, Home, Answer and Voice (Car), Seek, Tune and Preset:** the service opens the screen or sends the press as root, the way the car's home menu would.
+- **HUD On/Off, HUD AR/Std, HUD Bright and HUD Dim:** the service asks the car's settings service (USM) as root, as above.
+- **Launcher:** the app opens Android's home screen.
 - **Profiles:** the app listens to the car's user profile service itself.
 - **Settings** are kept by the service in a folder only root can read; the app reads and changes them through the service.
 

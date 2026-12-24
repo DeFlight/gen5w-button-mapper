@@ -105,7 +105,7 @@ final class Choices {
         "Android Auto: Home", "Android Auto: Back", "Android Auto: Navigation", "Android Auto: Media", "Android Auto: Phone",
         "Android Auto: Assistant", "Android Auto: Play/Pause", "Android Auto: Play", "Android Auto: Pause",
         "Android Auto: Next Track", "Android Auto: Previous Track",
-        "Home", "Back", "Answer", "Reject/End", "CarPlay: Custom", "Car app", "HUD On/Off", "HUD AR/Standard", "Home screen (Android)", "Car Voice", "HUD Brighter", "HUD Dimmer", "Default",
+        "Home", "Back", "Answer", "Reject/End", "CarPlay: Custom", "Car app", "HUD On/Off", "HUD AR/Standard", "Home screen (Android)", "Voice", "HUD Brighter", "HUD Dimmer", "Default",
     };
 
     /*

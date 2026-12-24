@@ -65,7 +65,7 @@ CHOICES = [
     ("hud", "HUD On/Off"),
     ("hudmode", "HUD AR/Standard"),
     ("androidhome", "Home screen (Android)"),
-    ("carvoice", "Car Voice"),
+    ("carvoice", "Voice"),
     ("hudup", "HUD Brighter"),
     ("huddown", "HUD Dimmer"),
     ("off", "Default"),

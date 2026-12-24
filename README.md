@@ -147,7 +147,7 @@ Screens (Home, Back, Navigation, Media, Phone, Assistant) bring Android Auto ont
 | HUD On/Off | Turns the head-up display off, or back on, as the car's Vehicle Settings does: its Enable switch (Ioniq 6), or on an AR HUD (EV6) Display mode "off" and back to the mode it was in |
 | Voice | The car's own Voice button press: the car's voice recognition. (With CarPlay or Android Auto, a hold of the car's real Voice button is Siri or Google Assistant; CarPlay: Siri and Android Auto: Assistant are their own choices) |
 | HUD AR/Standard | AR HUDs only (EV6): switches the HUD's Display mode between Augmented reality and Standard |
-| HUD Brighter / HUD Dimmer | The HUD's brightness one level up or down (the car's 20 levels), as Vehicle Settings' brightness setting does |
+| HUD Bright / HUD Dim | The HUD's brightness one level up or down (the car's 20 levels), as Vehicle Settings' brightness setting does. Made from the Ioniq 6's and EV6's Vehicle Settings (US, 260507); it may not work on other cars. If it doesn't, the log says `HUD brightness: not on this car`; please open an issue with your car and the log |
 | Car app | A screen on the car, picked from a list (see below) |
 
 **Car app** list:

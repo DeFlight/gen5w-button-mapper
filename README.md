@@ -1,6 +1,6 @@
 # Gen5W Button Mapper
 
-Choose what your car's buttons do, on Hyundai, Kia and Genesis cars with a Gen5W head unit: as an [HMG-API](https://github.com/Open-HMG/HMG-API) mod or as a NEMESIS package on its own. On the car it's called **Button Mapper**. Every button gets two choices: one for a short **press** and one for a **hold** (about 0.8 s). Each can open a CarPlay or Android Auto screen, send a media key, start the car's voice recognition, control the head-up display, open any screen on the car, or stay what the car does on its own (**Default**, which is where everything starts).
+Choose what your car's buttons do, on Hyundai, Kia and Genesis cars with a Gen5W head unit: as an [HMG-API](https://github.com/Open-HMG/HMG-API) mod or as a NEMESIS package on its own. On the car it's called **Button Mapper**. Every button gets two choices: one for a short **press** and one for a **hold** (about 0.8 s). Each can open a CarPlay or Android Auto screen, send a media key, start the car's voice recognition, control the head-up display, change the climate and the seat heat and ventilation, open any screen on the car, or stay what the car does on its own (**Default**, which is where everything starts).
 
 By DeFlight, LLC.
 
@@ -14,7 +14,7 @@ By DeFlight, LLC.
 > **Wireless CarPlay and Android Auto must come from the same mod manager:** with the HMG-API version, HMG-API's [Wireless CarPlay + Android Auto](https://github.com/Open-HMG/hmgapi-wireless-cp-aa) mod; with the NEMESIS-only version, NEMESIS's **Enable Wireless Features** and **Enhanced Phone Projection**. See [Requirements](#requirements) and [Install](#install).
 
 > [!NOTE]
-> **CarPlay and Android Auto.** Pick the phone with the **CarPlay | Android Auto** switch at the top of the setup screen. Android Auto can't open an app by name (the car can only ask for its navigation, media or phone screen, which opens the last app used), so app choices and Custom are CarPlay only. Car, Seek, Tune and Preset choices work whatever phone you use, or with none.
+> **CarPlay and Android Auto.** Pick the phone with the **CarPlay | Android Auto** switch at the top of the setup screen. Android Auto can't open an app by name (the car can only ask for its navigation, media or phone screen, which opens the last app used), so app choices and Custom are CarPlay only. Car, Climate, seat, Seek, Tune and Preset choices work whatever phone you use, or with none.
 
 ![The Button Mapper setup screen](docs/img/setup-screen.png)
 
@@ -157,6 +157,30 @@ Screens (Home, Back, Navigation, Media, Phone, Assistant) bring Android Auto ont
 > [!NOTE]
 > **The HUD choices may not work on your car.** They're made from the Vehicle Settings app of a US Ioniq 6 and a US EV6 (firmware 260507), and tested on those two. Other cars with a HUD probably work the same way, but haven't been checked. If one does nothing, `bmd.log` (NEMESIS only) or the HMG-API app's log says why, for example `not on this car`. Please [report it](../../issues/new?template=bug-report.yml) with your car and the log.
 
+**Climate** (works without a phone): the front climate, as the car's own climate screen sets it.
+
+| Choice | What it does |
+|---|---|
+| Temp Up / Temp Down | The driver's temperature one step up or down (the car's own step: 0.5 °C or 1 °F) |
+| Pass. Up / Pass. Down | The passenger's temperature one step up or down |
+| Fan Up / Fan Down | The fan one level up or down (Fan Down from level 1 turns the climate off, as the car's fan control does) |
+| AUTO | The car's AUTO button |
+| Climate Off | Turns the climate off |
+| A/C | A/C on or off |
+| Recirc | Recirculation on or off |
+| Defrost | The front windshield defrost on or off |
+| HEAT | The HEAT button on cars that have it (EVs) |
+| SYNC | SYNC on or off: both sides at the driver's temperature |
+| Driver Only | Driver Only on or off, on cars that have it |
+| Wheel Heat | The steering wheel heat on or off, like the car's own wheel-heat button |
+
+**Driver seat** and **Passenger seat** (work without a phone): Heat High, Heat Med, Heat Low, Vent High, Vent Med, Vent Low and Seat Off: that seat's heat or ventilation set to that level, or off.
+
+**Rear seats** (work without a phone): Left High, Left Med, Left Low, Left Off, Right High, Right Med, Right Low and Right Off: that rear seat's heat.
+
+> [!NOTE]
+> **The Climate and seat choices may not work on your car.** They send what the car's own climate screen sends, through the car's climate and settings services, and were checked on a US Ioniq 6 (firmware 260507). A car whose climate service says the head unit may not change the climate gets nothing sent. A/C, Recirc, Defrost, HEAT, SYNC, Driver Only and the fan need the car to report its climate first: until it has, they do nothing. A seat with two heat levels may not take Med, and a seat without heat or ventilation does nothing. If a choice does nothing, `bmd.log` (NEMESIS only) or the HMG-API app's log has a `climate:` or `seat:` line saying why. Please [report it](../../issues/new?template=bug-report.yml) with your car and the log.
+
 **Car app** list:
 
 - **Common:** the car's home menu items in its own order and names (Map, Radio, Media, Navigation Menu, Voice Memo, User's Manual, HD Radio Data, Quiet Mode, Hyundai Pay, Apple CarPlay, Warmer/Ventilation, Climate, Notifications, EV, Phone, Bluelink, Valet Mode, Setup), then the settings screens, NEMESIS Manager, HMG-API and Button Mapper. Only what's installed on your car shows.
@@ -284,6 +308,8 @@ The two versions do the same things in different ways.
 - **Car app and Back (Car):** a hook in the car's home menu opens the screen as the menu itself does. The menu runs as the car's system, which some car screens require. Climate, Valet Mode, Notifications and Hyundai Pay are opened by the same signals the menu sends for them.
 - **HUD On/Off, HUD AR/Std, HUD Bright and HUD Dim:** the same hook asks the car's settings service (USM) for the HUD's type, state or brightness level and sends the next one, with the values the car's own Vehicle Settings uses.
 - **Launcher:** the app opens Android's home screen, as Android's own Home does.
+- **Climate:** the same hook sends the choice to the car's climate service (DATC) with the values its own climate screen uses; A/C, Recirc, Defrost, HEAT, SYNC, Driver Only and the fan first read the climate's state from that service.
+- **Seats and Wheel Heat:** the same hook sets the seat's level through the car's settings service (USM), and presses the car's own wheel-heat button there.
 - **Choose my buttons:** the app reads the car's button list (its key layout) to know which buttons the model can have, then keeps the ones you check.
 - **Profiles:** a hook in the car's home menu hears the car's profile switch (its user profile service) and tells the app, which puts the old profile's buttons away and brings the new one's up. Names and pictures come from the same service.
 
@@ -294,6 +320,8 @@ The two versions do the same things in different ways.
 - **Car app, Back, Home, Answer and Voice (Car), Seek, Tune and Preset:** the service opens the screen or sends the press as root, the way the car's home menu would.
 - **HUD On/Off, HUD AR/Std, HUD Bright and HUD Dim:** the service asks the car's settings service (USM) as root, as above.
 - **Launcher:** the app opens Android's home screen.
+- **Climate, seats and Wheel Heat:** the service sends them to the car's climate (DATC) and settings (USM) services as root, as above.
+- **Steering wheel volume:** the wheel's VOLUME UP/DOWN send the same volume key to Android as the head unit's knob, but their own scan codes; the service tells them apart by those, so only the wheel's can be set.
 - **Profiles:** the app listens to the car's user profile service itself.
 - **Settings** are kept by the service in a folder only root can read; the app reads and changes them through the service.
 
@@ -311,6 +339,7 @@ Gen5W Button Mapper is free. If it's useful to you, you can leave a tip to suppo
 
 - [Open-HMG/HMG-API](https://github.com/Open-HMG/HMG-API), the mod platform the HMG-API version runs on.
 - [xwtk/hmg_nemesis](https://github.com/xwtk/hmg_nemesis), NEMESIS, which installs and runs the NEMESIS-only version.
+- [JacobPantuso/ccnc-gen5w](https://github.com/JacobPantuso/ccnc-gen5w) (ccNC), whose climate code showed the values the car's climate screen sends. Button Mapper uses the same values with its own code.
 - [samrum/HMG-Leafia-Plus](https://github.com/samrum/HMG-Leafia-Plus) found that the phone ignores the CarPlay Home button until the car lists Home and Back as buttons it has. Button Mapper implements that independently and contains no code from it.
 
 ## Disclaimer

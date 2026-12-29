@@ -77,7 +77,7 @@ BUTTONS = [
     ("custom", "Head Unit \u2606"), ("wheel_custom", "Steering Wheel \u2605"),
     ("home", "HOME"), ("map", "MAP"), ("navi", "NAV"), ("media", "MEDIA"), ("radio", "RADIO"), ("phone", "PHONE"), ("setup", "SETUP"),
     ("seek_up", "SEEK UP (head unit)"), ("seek_down", "SEEK DOWN (head unit)"),
-    ("tune_up", "TUNE UP"), ("tune_down", "TUNE DOWN"),
+    ("tune_up", "TUNE UP"), ("tune_down", "TUNE DOWN"), ("tune_enter", "TUNE (knob pushed in)"),
     ("mode", "MODE"), ("call", "CALL"), ("ptt", "VOICE"), ("mute", "MUTE"),
     ("channel_up", "SEEK UP (steering wheel)"), ("channel_down", "SEEK DOWN (steering wheel)"),
     ("poi", "POI"), ("connect", "CONNECT (Bluelink / Kia Connect)"),

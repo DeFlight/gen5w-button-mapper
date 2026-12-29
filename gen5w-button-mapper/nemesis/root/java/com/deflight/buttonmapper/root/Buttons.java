@@ -31,7 +31,7 @@ final class Buttons {
         String[] k = { "custom", "SHORTCUT_CUSTOM", "wheel_custom", "SHORTCUT_SWRC_CUSTOM", "home", "SHORTCUT_HOME",
                 "map", "SHORTCUT_MAP", "navi", "SHORTCUT_NAVI", "media", "SHORTCUT_MEDIA", "radio", "SHORTCUT_RADIO",
                 "phone", "SHORTCUT_PHONE", "setup", "SHORTCUT_SETUP", "seek_up", "SEEK_UP", "seek_down", "SEEK_DOWN",
-                "tune_up", "TUNE_UP", "tune_down", "TUNE_DOWN", "mode", "SHORTCUT_MODE", "call", "CALL",
+                "tune_up", "TUNE_UP", "tune_down", "TUNE_DOWN", "tune_enter", "TUNE_ENTER", "mode", "SHORTCUT_MODE", "call", "CALL",
                 "ptt", "SHORTCUT_PTT", "mute", "MUTE", "channel_up", "CHANNEL_UP", "channel_down", "CHANNEL_DOWN",
                 "poi", "SHORTCUT_POI", "connect", "SHORTCUT_BLUELINK_CENTER" };
         for (int i = 0; i < k.length; i += 2) { CODE_OF.put(k[i], k[i + 1]); NAME_OF.put(k[i + 1], k[i]); }

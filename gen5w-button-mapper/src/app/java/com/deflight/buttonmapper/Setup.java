@@ -343,7 +343,8 @@ public final class Setup extends Activity {
         String n = Platform.NEMESIS ? ("navi".equals(key) ? "3 quick presses still open NEMESIS Manager" : null)
                 : "custom".equals(key) ? "Press: set the car's ☆ to “Button Mapper: Head Unit ☆”"
                 : "wheel_custom".equals(key) ? "Press: set the car's ★ to “Button Mapper: Steering Wheel ★”"
-                : "navi".equals(key) ? "3 quick presses still open NEMESIS Manager" : null;
+                : "navi".equals(key) ? "3 quick presses still open NEMESIS Manager"
+                : "tune_enter".equals(key) ? "Set, the knob push can't pick items in lists" : null;
         if (n != null) {
             TextView t = text(n, 12, TEXT_3, regular);
             t.setPadding(0, dp(4), 0, dp(2));

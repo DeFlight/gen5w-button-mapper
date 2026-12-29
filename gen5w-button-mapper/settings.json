@@ -1042,6 +1042,86 @@
       "description": "Set by the app: on when this press isn't Default and, for a CarPlay or Android Auto choice, that phone is connected."
     },
     {
+      "key": "tune_enter",
+      "type": "text",
+      "default": "off",
+      "private": true,
+      "title": "TUNE (knob pushed in) press",
+      "description": "Picked on the setup screen: homekey, back, maps, music, nowplaying, podcasts, audiobooks, mobilephone, messages, calendar, settings, siri, playpause, next, previous, seekup, seekdown, tuneup, tunedown, presetup, presetdown, spotify, tidal, audible, pandora, amznmp3, youtubemusic, waze, googlemaps, whatsapp, claude, aa_home, aa_back, aa_navigation, aa_media, aa_phone, aa_assistant, aa_playpause, aa_play, aa_pause, aa_next, aa_previous, carhome, carback, answercall, endcall, custom, carapp, hud, hudmode, androidhome, carvoice, hudup, huddown, off (off: Default, the car's own)."
+    },
+    {
+      "key": "tune_enter_custom",
+      "type": "text",
+      "default": "",
+      "private": true,
+      "title": "TUNE (knob pushed in) press: custom CarPlay app",
+      "description": "Used when this press is set to CarPlay: Custom. The CarPlay screen's name as the phone knows it, e.g. maps, music, nowplaying, mobilephone, calshow. Spaces and new lines are ignored; capital letters are kept. If the phone doesn't know the name, nothing happens."
+    },
+    {
+      "key": "tune_enter_app",
+      "type": "text",
+      "default": "",
+      "private": true,
+      "title": "TUNE (knob pushed in) press: car app",
+      "description": "Used when this press is set to Car app: the app's screen as package/class, picked on the setup screen."
+    },
+    {
+      "key": "tune_enter_send",
+      "type": "text",
+      "default": "none",
+      "private": true,
+      "title": "TUNE (knob pushed in) press: car key sent",
+      "description": "Set by the app: the car button HMG-API presses instead (seek_up, seek_down, tune_up, tune_down, channel_up, channel_down), or none."
+    },
+    {
+      "key": "tune_enter_on",
+      "type": "boolean",
+      "default": false,
+      "private": true,
+      "title": "TUNE (knob pushed in) press: taken from the car",
+      "description": "Set by the app: on when this press isn't Default and, for a CarPlay or Android Auto choice, that phone is connected."
+    },
+    {
+      "key": "tune_enter_hold",
+      "type": "text",
+      "default": "off",
+      "private": true,
+      "title": "TUNE (knob pushed in) hold",
+      "description": "Picked on the setup screen: homekey, back, maps, music, nowplaying, podcasts, audiobooks, mobilephone, messages, calendar, settings, siri, playpause, next, previous, seekup, seekdown, tuneup, tunedown, presetup, presetdown, spotify, tidal, audible, pandora, amznmp3, youtubemusic, waze, googlemaps, whatsapp, claude, aa_home, aa_back, aa_navigation, aa_media, aa_phone, aa_assistant, aa_playpause, aa_play, aa_pause, aa_next, aa_previous, carhome, carback, answercall, endcall, custom, carapp, hud, hudmode, androidhome, carvoice, hudup, huddown, off (off: Default, the car's own)."
+    },
+    {
+      "key": "tune_enter_hold_custom",
+      "type": "text",
+      "default": "",
+      "private": true,
+      "title": "TUNE (knob pushed in) hold: custom CarPlay app",
+      "description": "Used when this press is set to CarPlay: Custom. The CarPlay screen's name as the phone knows it, e.g. maps, music, nowplaying, mobilephone, calshow. Spaces and new lines are ignored; capital letters are kept. If the phone doesn't know the name, nothing happens."
+    },
+    {
+      "key": "tune_enter_hold_app",
+      "type": "text",
+      "default": "",
+      "private": true,
+      "title": "TUNE (knob pushed in) hold: car app",
+      "description": "Used when this press is set to Car app: the app's screen as package/class, picked on the setup screen."
+    },
+    {
+      "key": "tune_enter_hold_send",
+      "type": "text",
+      "default": "none",
+      "private": true,
+      "title": "TUNE (knob pushed in) hold: car key sent",
+      "description": "Set by the app: the car button HMG-API presses instead (seek_up, seek_down, tune_up, tune_down, channel_up, channel_down), or none."
+    },
+    {
+      "key": "tune_enter_hold_on",
+      "type": "boolean",
+      "default": false,
+      "private": true,
+      "title": "TUNE (knob pushed in) hold: taken from the car",
+      "description": "Set by the app: on when this press isn't Default and, for a CarPlay or Android Auto choice, that phone is connected."
+    },
+    {
       "key": "mode",
       "type": "text",
       "default": "off",

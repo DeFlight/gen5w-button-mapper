@@ -35,11 +35,14 @@ By DeFlight, LLC.
 | Where | Buttons |
 |---|---|
 | ☆ ★ Star buttons | Head Unit ☆, Steering Wheel ★ |
-| Head unit | HOME, MAP, NAV, MEDIA, RADIO, PHONE, SETUP, SEEK UP/DOWN, TUNE UP/DOWN |
+| Head unit | HOME, MAP, NAV, MEDIA, RADIO, PHONE, SETUP, SEEK UP/DOWN, TUNE UP/DOWN, TUNE (the knob pushed in) |
 | Steering wheel | MODE, CALL, VOICE, MUTE, SEEK UP/DOWN (the ∧ ∨ buttons) |
 | Overhead | POI, CONNECT (Bluelink / Kia Connect) |
 
 Not every car has every button. **Choose my buttons** (below) lets you keep only yours.
+
+> [!NOTE]
+> **TUNE (the knob pushed in):** with HMG-API, once TUNE's press or hold is set, pushing the knob no longer picks items in lists, because HMG-API hands the car that press late and the list never gets it. Other mods that open on a TUNE hold (such as Precondition or Tilepad) can't share it: HMG-API gives the hold to one mod. Left on Default, TUNE works as usual.
 
 **Press and Hold are separate.** For each button you can change the press, the hold, both, or neither. For example, MAP's press could open CarPlay Maps while its hold still does what the car does. Setting a Hold replaces the car's own hold for that button. The button's short press then reaches the car when you let go, a fraction of a second later than usual.
 

@@ -22,6 +22,7 @@ import hmgapi.hook.ModContext;
  *   MENU_HUD   the head-up display on/off (Hud: the car's USM service, as Vehicle Settings)
  *   MENU_HUDMODE the AR HUD's AR / standard display mode (Hud.mode)
  *   MENU_HUDUP / MENU_HUDDOWN  HUD brightness one level up / down (Hud.bright)
+ *   MENU_CLIMATE extra "intent" with "what" (tempup, fanup, ac ...): a climate choice (Climate.run)
  * The result code 1 tells the app it was done; with no answer it does it itself.
  */
 final class Opener {
@@ -31,7 +32,8 @@ final class Opener {
     static final String OPEN = "com.deflight.buttonmapper.OPEN", BACK = "com.deflight.buttonmapper.MENU_BACK",
             KEY = "com.deflight.buttonmapper.MENU_KEY", HUD = "com.deflight.buttonmapper.MENU_HUD",
             HUDMODE = "com.deflight.buttonmapper.MENU_HUDMODE",
-            HUDUP = "com.deflight.buttonmapper.MENU_HUDUP", HUDDOWN = "com.deflight.buttonmapper.MENU_HUDDOWN";
+            HUDUP = "com.deflight.buttonmapper.MENU_HUDUP", HUDDOWN = "com.deflight.buttonmapper.MENU_HUDDOWN",
+            CLIMATE = "com.deflight.buttonmapper.MENU_CLIMATE";
 
     static void install(final ModContext m, final Context c) {
         IntentFilter f = new IntentFilter();
@@ -42,6 +44,7 @@ final class Opener {
         f.addAction(HUDMODE);
         f.addAction(HUDUP);
         f.addAction(HUDDOWN);
+        f.addAction(CLIMATE);
         c.registerReceiver(new BroadcastReceiver() {
             @Override public void onReceive(Context ctx, Intent i) {
                 try {
@@ -57,6 +60,12 @@ final class Opener {
                     }
                     if (HUDUP.equals(i.getAction()) || HUDDOWN.equals(i.getAction())) {
                         m.log("home menu: " + Hud.bright(HUDUP.equals(i.getAction()) ? 1 : -1));
+                        setResultCode(1);
+                        return;
+                    }
+                    if (CLIMATE.equals(i.getAction())) {
+                        Intent w = i.getParcelableExtra("intent");
+                        m.log("home menu: " + Climate.run(w == null ? "" : w.getStringExtra("what")));
                         setResultCode(1);
                         return;
                     }

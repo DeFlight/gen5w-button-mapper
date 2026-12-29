@@ -37,7 +37,7 @@ import java.util.Date;
 public final class Bmd {
     private Bmd() {}
 
-    static final String VERSION = "1.3.7";
+    static final String VERSION = "1.3.8";
     static final String TAG = "ButtonMapperRoot", SOCKET = "deflight.buttonmapper";
     static final File DATA = new File("/data/local/deflight-buttonmapper");
     static Handler h;
@@ -73,6 +73,9 @@ public final class Bmd {
             waitFor("input");
             Buttons.start();
             server();
+            new Thread("ButtonMapper climate") {   // the car's climate state, ahead of the first climate press
+                @Override public void run() { try { Climate.state(); } catch (Throwable t) { log("climate: " + t); } }
+            }.start();
             h.post(new Runnable() { @Override public void run() { afterBoot(0); } });
             Looper.loop();
         } catch (Throwable t) {
@@ -235,6 +238,12 @@ public final class Bmd {
         }
         if ("hudup".equals(op) || "huddown".equals(op)) {   // HUD brightness, one level
             String r = Hud.bright("hudup".equals(op) ? 1 : -1);
+            log(r);
+            return r;
+        }
+        if ("clim".equals(op)) {   // a climate choice (Climate.run)
+            if (a.length < 2) return "!clim needs what";
+            String r = Climate.run(a[1]);
             log(r);
             return r;
         }

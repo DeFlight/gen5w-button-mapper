@@ -162,6 +162,13 @@ public final class Keys extends BroadcastReceiver {
             note(c, slot + (viaMenu(c, null, false, P + "MENU_HUDMODE") ? " -> HUD AR/standard" : ": HUD AR/standard not sent (no answer)"));
             return;
         }
+        if (v.startsWith("clim")) {
+            // a climate choice, through the car's climate service (Climate.run), the same two ways as the HUD
+            String what = v.substring(4);
+            boolean ok = viaMenu(c, new Intent().putExtra("what", what), false, P + "MENU_CLIMATE");
+            note(c, slot + (ok ? " -> climate " + what : ": climate " + what + " not sent (no answer)"));
+            return;
+        }
         if ("hudup".equals(v) || "huddown".equals(v)) {
             // HUD brightness one level (Hud.bright), the same two ways as HUD On/Off
             boolean up = "hudup".equals(v);
@@ -269,6 +276,7 @@ public final class Keys extends BroadcastReceiver {
             if ((P + "MENU_HUDUP").equals(action)) return Daemon.done("hudup");
             if ((P + "MENU_HUDDOWN").equals(action)) return Daemon.done("huddown");
             if ((P + "MENU_KEY").equals(action)) return what != null && Daemon.done("key", what.getStringExtra("keycode"));
+            if ((P + "MENU_CLIMATE").equals(action)) return what != null && Daemon.done("clim", what.getStringExtra("what"));
             return what != null && Daemon.done("open", what.toUri(Intent.URI_INTENT_SCHEME), broadcast ? "1" : "0");
         }
         final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);

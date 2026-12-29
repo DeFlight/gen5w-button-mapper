@@ -59,6 +59,18 @@ final class Icon extends View {
         if ("custom".equals(v)) return "code";
         if ("carapp".equals(v)) return "grid";
         if ("hud".equals(v) || "hudmode".equals(v) || "hudup".equals(v) || "huddown".equals(v)) return "hud";
+        if ("climtempup".equals(v) || "climpstempup".equals(v)) return "thermoup";
+        if ("climtempdown".equals(v) || "climpstempdown".equals(v)) return "thermodown";
+        if ("climfanup".equals(v)) return "fanup";
+        if ("climfandown".equals(v)) return "fandown";
+        if ("climauto".equals(v)) return "auto";
+        if ("climoff".equals(v)) return "power";
+        if ("climac".equals(v)) return "snow";
+        if ("climrecirc".equals(v)) return "recirc";
+        if ("climdefrost".equals(v)) return "defrost";
+        if ("climheat".equals(v)) return "flame";
+        if ("climsync".equals(v)) return "sync";
+        if ("climdriveronly".equals(v)) return "seat";
         return "dot";
     }
 
@@ -209,6 +221,74 @@ final class Icon extends View {
             c.drawPath(p, stroke);
             r.set(x + g * .34f, y + g * .38f, x + g * .66f, y + g * .58f);
             c.drawRoundRect(r, g * .05f, g * .05f, fill);
+        } else if ("thermoup".equals(k) || "thermodown".equals(k)) {   // a thermometer with an arrow
+            r.set(x + g * .18f, y + g * .04f, x + g * .42f, y + g * .66f);
+            c.drawRoundRect(r, g * .12f, g * .12f, stroke);
+            c.drawCircle(x + g * .3f, y + g * .78f, g * .17f, fill);
+            if ("thermoup".equals(k)) tri(c, x + g * .76f, y + g * .14f, x + g * .98f, y + g * .5f, x + g * .54f, y + g * .5f);
+            else tri(c, x + g * .54f, y + g * .5f, x + g * .98f, y + g * .5f, x + g * .76f, y + g * .86f);
+        } else if ("fanup".equals(k) || "fandown".equals(k)) {   // fan blades with an arrow
+            for (int i = 0; i < 3; i++) {
+                r.set(x + g * .1f, y + g * .22f, x + g * .62f, y + g * .74f);
+                c.save();
+                c.rotate(i * 120, x + g * .36f, y + g * .48f);
+                c.drawArc(r, 200, 80, false, stroke);
+                c.restore();
+            }
+            c.drawCircle(x + g * .36f, y + g * .48f, g * .07f, fill);
+            if ("fanup".equals(k)) tri(c, x + g * .82f, y + g * .14f, x + g * 1f, y + g * .46f, x + g * .64f, y + g * .46f);
+            else tri(c, x + g * .64f, y + g * .54f, x + g * 1f, y + g * .54f, x + g * .82f, y + g * .86f);
+        } else if ("auto".equals(k)) {   // an A
+            p.reset();
+            p.moveTo(x + g * .14f, y + g * .92f); p.lineTo(x + g * .5f, y + g * .08f); p.lineTo(x + g * .86f, y + g * .92f);
+            p.moveTo(x + g * .28f, y + g * .62f); p.lineTo(x + g * .72f, y + g * .62f);
+            c.drawPath(p, stroke);
+        } else if ("power".equals(k)) {
+            r.set(x + g * .1f, y + g * .14f, x + g * .9f, y + g * .94f);
+            c.drawArc(r, -60, 300, false, stroke);
+            c.drawLine(x + g * .5f, y + g * .02f, x + g * .5f, y + g * .48f, stroke);
+        } else if ("snow".equals(k)) {
+            for (int i = 0; i < 3; i++) {
+                double a = Math.PI * i / 3;
+                float dx = (float) Math.cos(a) * .46f, dy = (float) Math.sin(a) * .46f;
+                c.drawLine(x + g * (.5f - dx), y + g * (.5f - dy), x + g * (.5f + dx), y + g * (.5f + dy), stroke);
+            }
+        } else if ("recirc".equals(k)) {   // a loop arrow inside a car's outline
+            p.reset();
+            p.moveTo(x + g * .04f, y + g * .86f); p.lineTo(x + g * .04f, y + g * .5f); p.lineTo(x + g * .3f, y + g * .16f);
+            p.lineTo(x + g * .7f, y + g * .16f); p.lineTo(x + g * .96f, y + g * .5f); p.lineTo(x + g * .96f, y + g * .86f);
+            c.drawPath(p, stroke);
+            r.set(x + g * .3f, y + g * .4f, x + g * .7f, y + g * .8f);
+            c.drawArc(r, 200, 280, false, stroke);
+            tri(c, x + g * .24f, y + g * .5f, x + g * .44f, y + g * .5f, x + g * .32f, y + g * .68f);
+        } else if ("defrost".equals(k)) {   // a windshield with warm air
+            p.reset();
+            p.moveTo(x + g * .04f, y + g * .5f); p.quadTo(x + g * .5f, y + g * .02f, x + g * .96f, y + g * .5f); p.close();
+            c.drawPath(p, stroke);
+            for (int i = 0; i < 3; i++) {
+                float sx = x + g * (.26f + i * .24f);
+                p.reset();
+                p.moveTo(sx, y + g * .62f); p.quadTo(sx + g * .08f, y + g * .73f, sx, y + g * .84f); p.quadTo(sx - g * .08f, y + g * .92f, sx, y + g * 1f);
+                c.drawPath(p, stroke);
+            }
+        } else if ("flame".equals(k)) {
+            p.reset();
+            p.moveTo(x + g * .5f, y + g * .02f);
+            p.cubicTo(x + g * .9f, y + g * .4f, x + g * .92f, y + g * .62f, x + g * .82f, y + g * .78f);
+            p.cubicTo(x + g * .68f, y + g * 1f, x + g * .32f, y + g * 1f, x + g * .18f, y + g * .78f);
+            p.cubicTo(x + g * .08f, y + g * .6f, x + g * .2f, y + g * .38f, x + g * .5f, y + g * .02f);
+            c.drawPath(p, fill);
+        } else if ("sync".equals(k)) {   // two arrows in a circle
+            r.set(x + g * .1f, y + g * .1f, x + g * .9f, y + g * .9f);
+            c.drawArc(r, 200, 140, false, stroke);
+            c.drawArc(r, 20, 140, false, stroke);
+            tri(c, x + g * .8f, y + g * .06f, x + g * .98f, y + g * .34f, x + g * .66f, y + g * .34f);
+            tri(c, x + g * .2f, y + g * .94f, x + g * .02f, y + g * .66f, x + g * .34f, y + g * .66f);
+        } else if ("seat".equals(k)) {   // a seat seen from the side
+            p.reset();
+            p.moveTo(x + g * .2f, y + g * .06f); p.lineTo(x + g * .3f, y + g * .62f); p.lineTo(x + g * .86f, y + g * .62f);
+            p.moveTo(x + g * .3f, y + g * .62f); p.lineTo(x + g * .36f, y + g * .94f);
+            c.drawPath(p, stroke);
         } else {
             c.drawCircle(x + g * .5f, y + g * .5f, g * .18f, fill);
         }

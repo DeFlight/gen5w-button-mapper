@@ -33,7 +33,8 @@ final class Buttons {
                 "phone", "SHORTCUT_PHONE", "setup", "SHORTCUT_SETUP", "seek_up", "SEEK_UP", "seek_down", "SEEK_DOWN",
                 "tune_up", "TUNE_UP", "tune_down", "TUNE_DOWN", "tune_enter", "TUNE_ENTER", "mode", "SHORTCUT_MODE", "call", "CALL",
                 "ptt", "SHORTCUT_PTT", "mute", "MUTE", "channel_up", "CHANNEL_UP", "channel_down", "CHANNEL_DOWN",
-                "poi", "SHORTCUT_POI", "connect", "SHORTCUT_BLUELINK_CENTER" };
+                "poi", "SHORTCUT_POI", "connect", "SHORTCUT_BLUELINK_CENTER",
+                "wheel_volume_up", "WHEEL_VOLUME_UP", "wheel_volume_down", "WHEEL_VOLUME_DOWN" };
         for (int i = 0; i < k.length; i += 2) { CODE_OF.put(k[i], k[i + 1]); NAME_OF.put(k[i + 1], k[i]); }
     }
 
@@ -140,12 +141,18 @@ final class Buttons {
         try {
             BufferedReader r = new BufferedReader(new FileReader(new File(v.layout)));
             String line;
+            boolean wheel = false;   // in the layout's "# steering wheel" part
             while ((line = r.readLine()) != null) {
-                String[] w = line.trim().split("\\s+");
+                String t = line.trim();
+                if (t.startsWith("#")) { wheel = t.toLowerCase(java.util.Locale.US).contains("steering wheel"); continue; }
+                String[] w = t.split("\\s+");
                 if (w.length < 3 || !"key".equals(w[0]) || "usage".equals(w[1])) continue;
                 try {
                     int sc = Integer.parseInt(w[1]);
-                    v.code.put(sc, w[2]);
+                    // the wheel's volume has its own scan codes but the same KeyEvent names as the
+                    // head unit's: named apart here, so only the wheel's can be set
+                    String n = wheel && ("VOLUME_UP".equals(w[2]) || "VOLUME_DOWN".equals(w[2])) ? "WHEEL_" + w[2] : w[2];
+                    v.code.put(sc, n);
                     if (!v.scan.containsKey(w[2])) v.scan.put(w[2], sc);
                 } catch (NumberFormatException e) { /* not a key line */ }
             }

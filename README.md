@@ -36,7 +36,7 @@ By DeFlight, LLC.
 |---|---|
 | ☆ ★ Star buttons | Head Unit ☆, Steering Wheel ★ |
 | Head unit | HOME, MAP, NAV, MEDIA, RADIO, PHONE, SETUP, SEEK UP/DOWN, TUNE UP/DOWN, TUNE (the knob pushed in) |
-| Steering wheel | MODE, CALL, VOICE, MUTE, SEEK UP/DOWN (the ∧ ∨ buttons) |
+| Steering wheel | MODE, CALL, VOICE, MUTE, SEEK UP/DOWN (the ∧ ∨ buttons), VOLUME UP/DOWN (NEMESIS-only version) |
 | Overhead | POI, CONNECT (Bluelink / Kia Connect) |
 
 Not every car has every button. **Choose my buttons** (below) lets you keep only yours.
@@ -178,7 +178,7 @@ Only the buttons on the setup screen can be set, in both versions. Every other b
 
 | Button | Why |
 |---|---|
-| **Volume** (knob, wheel + / −) | Left alone on purpose, so you always have volume control |
+| **Head unit volume** (the knob) | Left alone on purpose, so you always have volume control. The steering wheel's VOLUME UP/DOWN can be set with the NEMESIS-only version: the wheel and the head unit send the same volume key to Android, so HMG-API can't tell them apart; the NEMESIS-only service reads which button it was. Left on Default, they work as usual |
 | **Power** | Left alone on purpose. HMG-API also never lets a mod take it |
 | **SOS** (overhead emergency call) | Left alone on purpose, so your emergency call always works. HMG-API also never lets a mod take it |
 | **N1 / N2 and N Grin Shift** (N cars) | They don't reach the head unit as button presses. An Elantra N's button log showed no presses from them, and none of the 187 car models' button lists on that software has them. They go to the car itself, so no mod can use them |

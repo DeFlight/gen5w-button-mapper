@@ -25,13 +25,13 @@ final class Choices {
     static final String[] KEYS = {
         "custom", "wheel_custom",
         "home", "map", "navi", "media", "radio", "phone", "setup", "seek_up", "seek_down", "tune_up", "tune_down", "tune_enter",
-        "mode", "call", "ptt", "mute", "channel_up", "channel_down",
+        "mode", "call", "ptt", "mute", "channel_up", "channel_down", "wheel_volume_up", "wheel_volume_down",
         "poi", "connect",
     };
     static final String[] LABELS = {
         "Head Unit ☆", "Steering Wheel ★",
         "HOME", "MAP", "NAV", "MEDIA", "RADIO", "PHONE", "SETUP", "SEEK UP", "SEEK DOWN", "TUNE UP", "TUNE DOWN", "TUNE",
-        "MODE", "CALL", "VOICE", "MUTE", "SEEK UP", "SEEK DOWN",
+        "MODE", "CALL", "VOICE", "MUTE", "SEEK UP", "SEEK DOWN", "VOLUME UP", "VOLUME DOWN",
         "POI", "CONNECT (Bluelink / Kia Connect)",
     };
     /**
@@ -43,12 +43,12 @@ final class Choices {
         "SHORTCUT_CUSTOM", "SHORTCUT_SWRC_CUSTOM",
         "SHORTCUT_HOME", "SHORTCUT_MAP", "SHORTCUT_NAVI", "SHORTCUT_MEDIA", "SHORTCUT_RADIO", "SHORTCUT_PHONE", "SHORTCUT_SETUP",
         "SEEK_UP", "SEEK_DOWN", "TUNE_UP", "TUNE_DOWN", "TUNE_ENTER",
-        "SHORTCUT_MODE", "CALL", "SHORTCUT_PTT", "MUTE", "CHANNEL_UP", "CHANNEL_DOWN",
+        "SHORTCUT_MODE", "CALL", "SHORTCUT_PTT", "MUTE", "CHANNEL_UP", "CHANNEL_DOWN", "VOLUME_UP", "VOLUME_DOWN",
         "SHORTCUT_POI", "SHORTCUT_BLUELINK_CENTER",
     };
     static final String[] SECTIONS = { "☆ ★ Star buttons", "Head unit", "Steering wheel", "Overhead" };
     /** first KEYS index of each section */
-    static final int[] SECTION_AT = { 0, 2, 14, 20 };
+    static final int[] SECTION_AT = { 0, 2, 14, 22 };
 
     /**
      * Which buttons this car has: Android's answer from the car's own key layout file. A button
@@ -77,6 +77,16 @@ final class Choices {
     }
 
     static final String HOLD = "_hold";
+
+    /**
+     * The steering wheel's volume buttons: NEMESIS only. The wheel and the head unit send the same
+     * VOLUME_UP / VOLUME_DOWN to Android, and HMG-API's key names don't tell them apart; the
+     * NEMESIS-only service reads the scan code, which the key layout files list under
+     * "# steering wheel" (38 / 39). The head unit's volume is never taken.
+     */
+    static boolean nemesisOnly(String key) {
+        return "wheel_volume_up".equals(key) || "wheel_volume_down".equals(key);
+    }
 
     static boolean isStar(String key) {
         return "custom".equals(key) || "wheel_custom".equals(key);

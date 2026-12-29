@@ -58,6 +58,7 @@ final class Live {
             for (int h = 0; h < 2; h++) {
                 boolean hold = h == 1;
                 if (!hold && !Platform.NEMESIS && Choices.isStar(Choices.KEYS[i])) continue;   // the ★ press comes from the car's ★ menu (HMG-API)
+                if (!Platform.NEMESIS && Choices.nemesisOnly(Choices.KEYS[i])) continue;   // not an HMG-API key
                 String slot = Choices.slot(i, hold);
                 String val = Choices.value(v, slot);
                 String send = finding ? null : Choices.carKey(val);

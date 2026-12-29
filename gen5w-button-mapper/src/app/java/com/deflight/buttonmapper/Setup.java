@@ -123,6 +123,7 @@ public final class Setup extends Activity {
     }
 
     boolean onModel(int i) {
+        if (!Platform.NEMESIS && Choices.nemesisOnly(Choices.KEYS[i])) return false;   // the wheel's volume: NEMESIS only
         return has == null || has[i];
     }
 

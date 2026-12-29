@@ -29,7 +29,7 @@ final class Store {
     static final List<String> KEYS = Arrays.asList(
             "custom", "wheel_custom",
             "home", "map", "navi", "media", "radio", "phone", "setup", "seek_up", "seek_down", "tune_up", "tune_down", "tune_enter",
-            "mode", "call", "ptt", "mute", "channel_up", "channel_down",
+            "mode", "call", "ptt", "mute", "channel_up", "channel_down", "wheel_volume_up", "wheel_volume_down",
             "poi", "connect");
     /** the car keys a press may send (Choices.carKey) */
     static final List<String> SENDS = Arrays.asList("seek_up", "seek_down", "tune_up", "tune_down", "channel_up", "channel_down", "home", "call", "ptt");

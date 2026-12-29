@@ -241,6 +241,12 @@ public final class Bmd {
             log(r);
             return r;
         }
+        if ("seat".equals(op)) {   // a seat or wheel heat choice (Seats.run)
+            if (a.length < 2) return "!seat needs what";
+            String r = Seats.run(a[1], DATA);
+            log(r);
+            return r;
+        }
         if ("clim".equals(op)) {   // a climate choice (Climate.run)
             if (a.length < 2) return "!clim needs what";
             String r = Climate.run(a[1]);

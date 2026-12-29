@@ -106,6 +106,7 @@ final class Choices {
         "aa_playpause", "aa_play", "aa_pause", "aa_next", "aa_previous",
         "carhome", "carback", "answercall", "endcall", "custom", "carapp", "hud", "hudmode", "androidhome", "carvoice", "hudup", "huddown",
         "climtempup", "climtempdown", "climpstempup", "climpstempdown", "climfanup", "climfandown", "climauto", "climoff", "climac", "climrecirc", "climdefrost", "climheat", "climsync", "climdriveronly",
+        "seat_drv_heat_3", "seat_drv_heat_2", "seat_drv_heat_1", "seat_drv_vent_3", "seat_drv_vent_2", "seat_drv_vent_1", "seat_drv_off", "seat_ast_heat_3", "seat_ast_heat_2", "seat_ast_heat_1", "seat_ast_vent_3", "seat_ast_vent_2", "seat_ast_vent_1", "seat_ast_off", "seat_rl_heat_3", "seat_rl_heat_2", "seat_rl_heat_1", "seat_rl_off", "seat_rr_heat_3", "seat_rr_heat_2", "seat_rr_heat_1", "seat_rr_off", "seat_wheel",
         "off",
     };
     static final String[] TITLES = {
@@ -119,6 +120,7 @@ final class Choices {
         "Android Auto: Next Track", "Android Auto: Previous Track",
         "Home", "Back", "Answer", "Reject/End", "CarPlay: Custom", "Car app", "HUD On/Off", "HUD AR/Standard", "Home screen (Android)", "Voice", "HUD Brighter", "HUD Dimmer",
         "Temp Up", "Temp Down", "Passenger Temp Up", "Passenger Temp Down", "Fan Up", "Fan Down", "AUTO", "Climate Off", "A/C", "Recirculation", "Front Defrost", "HEAT", "SYNC", "Driver Only",
+        "Driver Seat Heat High", "Driver Seat Heat Medium", "Driver Seat Heat Low", "Driver Seat Ventilation High", "Driver Seat Ventilation Medium", "Driver Seat Ventilation Low", "Driver Seat Off", "Passenger Seat Heat High", "Passenger Seat Heat Medium", "Passenger Seat Heat Low", "Passenger Seat Ventilation High", "Passenger Seat Ventilation Medium", "Passenger Seat Ventilation Low", "Passenger Seat Off", "Rear Left Seat Heat High", "Rear Left Seat Heat Medium", "Rear Left Seat Heat Low", "Rear Left Seat Off", "Rear Right Seat Heat High", "Rear Right Seat Heat Medium", "Rear Right Seat Heat Low", "Rear Right Seat Off", "Steering Wheel Heat",
         "Default",
     };
 
@@ -134,18 +136,22 @@ final class Choices {
     static final String SIRI = "#Siri";
 
     /** the setup screen's picker: groups of VALUES indexes, in order, for the CarPlay side of the switch */
-    static final String[] GROUPS = { "CarPlay", "Other CarPlay apps", "Media keys", "Car", "Climate", "More" };
+    static final String[] GROUPS = { "CarPlay", "Other CarPlay apps", "Media keys", "Car", "Climate", "Driver seat", "Passenger seat", "Rear seats", "More" };
     static final int[][] GROUP_ITEMS = {
         range("homekey", "siri"), range("spotify", "claude"), range("playpause", "presetdown"),
-        pick("carhome", "androidhome", "carback", "answercall", "endcall", "carvoice", "hud", "hudmode", "hudup", "huddown", "carapp"), range("climtempup", "climdriveronly"), pick("custom", "off"),
+        pick("carhome", "androidhome", "carback", "answercall", "endcall", "carvoice", "hud", "hudmode", "hudup", "huddown", "carapp"), concat(range("climtempup", "climdriveronly"), pick("seat_wheel")),
+        range("seat_drv_heat_3", "seat_drv_off"), range("seat_ast_heat_3", "seat_ast_off"), range("seat_rl_heat_3", "seat_rr_off"),
+        pick("custom", "off"),
     };
     /* the Android Auto side: Android Auto opens the last app used in each kind (navigation, media,
        phone); no app by name, and no Custom */
-    static final String[] AA_GROUPS = { "Android Auto", "Media keys", "Car", "Climate", "More" };
+    static final String[] AA_GROUPS = { "Android Auto", "Media keys", "Car", "Climate", "Driver seat", "Passenger seat", "Rear seats", "More" };
     static final int[][] AA_GROUP_ITEMS = {
         range("aa_home", "aa_assistant"),
         concat(range("aa_playpause", "aa_previous"), range("seekup", "presetdown")),
-        pick("carhome", "androidhome", "carback", "answercall", "endcall", "carvoice", "hud", "hudmode", "hudup", "huddown", "carapp"), range("climtempup", "climdriveronly"), pick("off"),
+        pick("carhome", "androidhome", "carback", "answercall", "endcall", "carvoice", "hud", "hudmode", "hudup", "huddown", "carapp"), concat(range("climtempup", "climdriveronly"), pick("seat_wheel")),
+        range("seat_drv_heat_3", "seat_drv_off"), range("seat_ast_heat_3", "seat_ast_off"), range("seat_rl_heat_3", "seat_rr_off"),
+        pick("off"),
     };
 
     static String[] groups(boolean aa) { return aa ? AA_GROUPS : GROUPS; }
@@ -198,7 +204,12 @@ final class Choices {
     /** a choice that works without a phone: Car app, the car's Home and Back, HUD On/Off, and the car's own media keys */
     static boolean needsPhone(String v) {
         return !("off".equals(v) || "carapp".equals(v) || "hud".equals(v) || "hudmode".equals(v) || "hudup".equals(v) || "huddown".equals(v) || "androidhome".equals(v)
-                || carKey(v) != null || "carback".equals(v) || "endcall".equals(v) || isClimate(v));
+                || carKey(v) != null || "carback".equals(v) || "endcall".equals(v) || isClimate(v) || isSeat(v));
+    }
+
+    /** a seat or wheel heat choice (Seats.run) */
+    static boolean isSeat(String v) {
+        return v != null && v.startsWith("seat_");
     }
 
     /** a Climate choice: the car's climate service (Climate.run in the root service / the home-menu hook) */
@@ -257,6 +268,13 @@ final class Choices {
         if ("climpstempdown".equals(VALUES[at])) t = "Pass. Down";
         if ("climrecirc".equals(VALUES[at])) t = "Recirc";
         if ("climdefrost".equals(VALUES[at])) t = "Defrost";
+        if ("seat_wheel".equals(VALUES[at])) t = "Wheel Heat";
+        if (isSeat(VALUES[at]) && !"seat_wheel".equals(VALUES[at])) {   // under its seat's group: "Heat High", "Left Low" ...
+            t = t.replace("Driver Seat ", "").replace("Passenger Seat ", "").replace("Ventilation", "Vent").replace("Medium", "Med");
+            if (t.startsWith("Rear Left Seat ")) t = "Left " + t.substring(15).replace("Heat ", "");
+            if (t.startsWith("Rear Right Seat ")) t = "Right " + t.substring(16).replace("Heat ", "");
+            if ("Off".equals(t)) t = "Seat Off";
+        }
         // the picker's buttons are narrow: "Amazon Music" -> "Amazon", "Previous Track" -> "Previous"
         if (t.endsWith(" Music") && t.length() > 6) t = t.substring(0, t.length() - 6);
         if (t.endsWith(" Track")) t = t.substring(0, t.length() - 6);
@@ -269,7 +287,7 @@ final class Choices {
         if ("custom".equals(VALUES[at])) return "Custom app";
         if ("carapp".equals(VALUES[at])) return "Car app";
         if (isAndroidAuto(VALUES[at])) return "Android Auto";
-        if (isClimate(VALUES[at])) return "Climate";
+        if (isClimate(VALUES[at]) || "seat_wheel".equals(VALUES[at])) return "Climate";
         if ("carhome".equals(VALUES[at]) || "carback".equals(VALUES[at]) || "answercall".equals(VALUES[at]) || "endcall".equals(VALUES[at]) || "hud".equals(VALUES[at]) || "hudmode".equals(VALUES[at]) || "androidhome".equals(VALUES[at]) || "carvoice".equals(VALUES[at]) || "hudup".equals(VALUES[at]) || "huddown".equals(VALUES[at])) return "Car";
         for (int g = 0; g < GROUPS.length; g++)
             for (int i : GROUP_ITEMS[g]) if (i == at) return g == 1 ? "CarPlay app" : GROUPS[g];

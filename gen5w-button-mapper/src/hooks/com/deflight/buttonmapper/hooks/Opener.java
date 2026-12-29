@@ -23,6 +23,7 @@ import hmgapi.hook.ModContext;
  *   MENU_HUDMODE the AR HUD's AR / standard display mode (Hud.mode)
  *   MENU_HUDUP / MENU_HUDDOWN  HUD brightness one level up / down (Hud.bright)
  *   MENU_CLIMATE extra "intent" with "what" (tempup, fanup, ac ...): a climate choice (Climate.run)
+ *   MENU_SEAT    extra "intent" with "what" (drv_heat_3, ast_off, wheel ...): a seat or wheel heat choice (Seats.run)
  * The result code 1 tells the app it was done; with no answer it does it itself.
  */
 final class Opener {
@@ -33,7 +34,7 @@ final class Opener {
             KEY = "com.deflight.buttonmapper.MENU_KEY", HUD = "com.deflight.buttonmapper.MENU_HUD",
             HUDMODE = "com.deflight.buttonmapper.MENU_HUDMODE",
             HUDUP = "com.deflight.buttonmapper.MENU_HUDUP", HUDDOWN = "com.deflight.buttonmapper.MENU_HUDDOWN",
-            CLIMATE = "com.deflight.buttonmapper.MENU_CLIMATE";
+            CLIMATE = "com.deflight.buttonmapper.MENU_CLIMATE", SEAT = "com.deflight.buttonmapper.MENU_SEAT";
 
     static void install(final ModContext m, final Context c) {
         IntentFilter f = new IntentFilter();
@@ -45,6 +46,7 @@ final class Opener {
         f.addAction(HUDUP);
         f.addAction(HUDDOWN);
         f.addAction(CLIMATE);
+        f.addAction(SEAT);
         c.registerReceiver(new BroadcastReceiver() {
             @Override public void onReceive(Context ctx, Intent i) {
                 try {
@@ -60,6 +62,12 @@ final class Opener {
                     }
                     if (HUDUP.equals(i.getAction()) || HUDDOWN.equals(i.getAction())) {
                         m.log("home menu: " + Hud.bright(HUDUP.equals(i.getAction()) ? 1 : -1));
+                        setResultCode(1);
+                        return;
+                    }
+                    if (SEAT.equals(i.getAction())) {
+                        Intent w = i.getParcelableExtra("intent");
+                        m.log("home menu: " + Seats.run(w == null ? "" : w.getStringExtra("what"), ctx.getFilesDir()));
                         setResultCode(1);
                         return;
                     }

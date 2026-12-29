@@ -71,6 +71,10 @@ final class Icon extends View {
         if ("climheat".equals(v)) return "flame";
         if ("climsync".equals(v)) return "sync";
         if ("climdriveronly".equals(v)) return "seat";
+        if ("seat_wheel".equals(v)) return "wheel";
+        if (v.startsWith("seat_") && v.contains("_heat_")) return "flame";
+        if (v.startsWith("seat_") && v.contains("_vent_")) return "fanup";
+        if (v.startsWith("seat_") && v.endsWith("_off")) return "power";
         return "dot";
     }
 
@@ -289,6 +293,12 @@ final class Icon extends View {
             p.moveTo(x + g * .2f, y + g * .06f); p.lineTo(x + g * .3f, y + g * .62f); p.lineTo(x + g * .86f, y + g * .62f);
             p.moveTo(x + g * .3f, y + g * .62f); p.lineTo(x + g * .36f, y + g * .94f);
             c.drawPath(p, stroke);
+        } else if ("wheel".equals(k)) {   // a steering wheel
+            c.drawCircle(x + g * .5f, y + g * .5f, g * .44f, stroke);
+            c.drawCircle(x + g * .5f, y + g * .5f, g * .1f, fill);
+            c.drawLine(x + g * .08f, y + g * .5f, x + g * .4f, y + g * .5f, stroke);
+            c.drawLine(x + g * .6f, y + g * .5f, x + g * .92f, y + g * .5f, stroke);
+            c.drawLine(x + g * .5f, y + g * .6f, x + g * .5f, y + g * .92f, stroke);
         } else {
             c.drawCircle(x + g * .5f, y + g * .5f, g * .18f, fill);
         }
